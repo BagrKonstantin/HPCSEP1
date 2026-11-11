@@ -1,5 +1,4 @@
 #!/bin/bash
-#set -euo pipefail
 
 module purge
 module load env/testing/2025a
