@@ -14,4 +14,4 @@ reframe -C settings.py -c osu_build.py -n OSUExistingModule -r
 reframe -C settings.py -c osu_build.py -n OSUBuildEasyBuild -r --keep-stage-files
 
 # 4 tests
-./test_*.sh
+OSU_PERFLOG_DIR=data/aion sbatch test.sh

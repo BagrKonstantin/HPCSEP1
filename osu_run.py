@@ -24,7 +24,10 @@ BW_SIZE = 1048576
 # Process placements: two logical core ids per scenario, per system.
 # VERIFY these on a compute node with:   lscpu -e=CPU,NODE,SOCKET,CORE
 #   (or lstopo-no-graphics --no-io after `module load system/hwloc`)
-# Aion : 2 sockets x 64 cores, 4 NUMA nodes per socket (16 cores each).
+# Aion : 2 sockets x 64 cores; 4 NUMA nodes per socket (16 cores each, e.g.
+#        NUMA 0 = cores 0-15, NUMA 1 = 16-31, ..., NUMA 4 = 64-79); every NUMA
+#        node has 4 L3 caches shared by 4 cores each (cores 0-3, 4-7, ...).
+#        (verified with lscpu / lstopo --whole-system on a compute node)
 # Iris : 2 sockets x 14 cores, 1 NUMA node per socket, so "same NUMA" and
 #        "same socket" are the same thing and only 'same_numa' and
 #        'cross_socket' make sense. Core numbering on Iris may be interleaved
@@ -32,7 +35,8 @@ BW_SIZE = 1048576
 # ---------------------------------------------------------------------------
 PLACEMENTS = {
     'aion': {
-        'same_numa':    (0, 1),    # both in NUMA 0
+        'same_l3':      (0, 1),    # same L3 cache (cores 0-3)
+        'same_numa':    (0, 4),    # NUMA 0, different L3
         'same_socket':  (0, 16),   # socket 0, NUMA 0 and NUMA 1
         'cross_socket': (0, 64),   # socket 0 and socket 1
     },
@@ -58,9 +62,36 @@ def _as_module_dict(m):
 # lower/upper are relative thresholds, e.g. (2.3, -0.1, 0.2) accepts
 # -10% / +20%. Missing entries disable the check (the value is just logged).
 # ---------------------------------------------------------------------------
-REFERENCES = {
-    # ('aion:batch', 'generic', 'same_numa'): {'latency': (2.3, -0.2, 0.2)},
+# Aion, measured 2026-11-29: mean of 5 repeats per source/placement.
+# Values: (latency_us, bandwidth_MBps).
+# 'same_numa' (cores 0,4) not measured yet: no check until it is added.
+_AION = {
+    'generic': {
+        'same_l3':      (0.58, 14623),
+        'same_socket':  (2.32, 11951),
+        'cross_socket': (3.79, 9552),
+    },
+    'easybuild': {
+        'same_l3':      (0.58, 14582),
+        'same_socket':  (2.33, 11947),
+        'cross_socket': (3.79, 9483),
+    },
+    'module': {
+        'same_l3':      (0.58, 14499),
+        'same_socket':  (2.33, 11951),
+        'cross_socket': (3.79, 9478),
+    },
 }
+
+REFERENCES = {}
+for _src, _places in _AION.items():
+    for _place, (_lat, _bw) in _places.items():
+        REFERENCES[('aion:batch', _src, _place)] = {
+            # relative thresholds: (reference, lower, upper)
+            'latency':   (_lat, -0.2, 0.1),
+            'bandwidth': (_bw, -0.1, 0.2),
+        }
+# TODO: Iris references once its placements are verified.
 
 
 class OSURunBase(rfm.RunOnlyRegressionTest):
@@ -73,7 +104,8 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
     time_limit = '10m'
     maintainers = ['your.name@uni.lu']
 
-    placement = parameter(['same_numa', 'same_socket', 'cross_socket'])
+    placement = parameter(['same_l3', 'same_numa', 'same_socket',
+                           'cross_socket'])
     source = variable(str, value='')      # set by the concrete classes
     binary = variable(str, value='')      # osu_latency / osu_bw
     metric = variable(str, value='')      # latency / bandwidth

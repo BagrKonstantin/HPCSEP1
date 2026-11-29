@@ -9,7 +9,11 @@
 module load env/testing/2025a
 module load devel/ReFrame/4.8.4-GCCcore-14.2.0
 
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
 export PYTHONPATH=$PWD:$PYTHONPATH
 export RFM_CONFIG_FILES=$PWD/settings.py
+export OSU_PERFLOG_DIR=${OSU_PERFLOG_DIR:-perflogs}
 
-reframe -c osu_run.py -r --performance-report
+mkdir -p reports
+reframe -c osu_run.py -r --repeat "${REPEAT:-5}" --performance-report \
+        --report-file "reports/report-$(date +%Y%m%d-%H%M%S).json"
