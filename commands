@@ -1,0 +1,17 @@
+# 1. Connect to computational node
+salloc -p interactive --qos debug --time=0:30:00 -N 1 -n 2 -c 32
+
+# 2. Load env and modules
+module load env/testing/2025a
+module load devel/ReFrame/4.8.4-GCCcore-14.2.0
+
+# 3.1 lookout
+reframe -C settings.py -c osu_build.py -l
+
+# 3.2 build in 3 different ways
+reframe -C settings.py -c osu_build.py -n OSUBuildGeneric -r --keep-stage-files
+reframe -C settings.py -c osu_build.py -n OSUExistingModule -r
+reframe -C settings.py -c osu_build.py -n OSUBuildEasyBuild -r --keep-stage-files
+
+# 4 tests
+./test_*.sh
