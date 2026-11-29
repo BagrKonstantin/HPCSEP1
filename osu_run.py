@@ -1,0 +1,188 @@
+"""
+Run part of the OSU Micro-Benchmarks (OMB) ReFrame tests (single node).
+
+For every binary source (generic / EasyBuild / existing module) and every
+process placement, run:
+  * osu_latency, 8192 bytes
+  * osu_bw,      1 MiB
+
+Needs osu_build.py in the same directory. Run with:
+    export PYTHONPATH=$PWD:$PYTHONPATH
+"""
+import os
+
+import reframe as rfm
+import reframe.utility.sanity as sn
+
+from osu_build import (OSUBuildGeneric, OSUBuildEasyBuild,
+                       OSUExistingModule)
+
+LAT_SIZE = 8192
+BW_SIZE = 1048576
+
+# ---------------------------------------------------------------------------
+# Process placements: two logical core ids per scenario, per system.
+# VERIFY these on a compute node with:   lscpu -e=CPU,NODE,SOCKET,CORE
+#   (or lstopo-no-graphics --no-io after `module load system/hwloc`)
+# Aion : 2 sockets x 64 cores, 4 NUMA nodes per socket (16 cores each).
+# Iris : 2 sockets x 14 cores, 1 NUMA node per socket, so "same NUMA" and
+#        "same socket" are the same thing and only 'same_numa' and
+#        'cross_socket' make sense. Core numbering on Iris may be interleaved
+#        between the sockets: check it before trusting the ids below.
+# ---------------------------------------------------------------------------
+PLACEMENTS = {
+    'aion': {
+        'same_numa':    (0, 1),    # both in NUMA 0
+        'same_socket':  (0, 16),   # socket 0, NUMA 0 and NUMA 1
+        'cross_socket': (0, 64),   # socket 0 and socket 1
+    },
+    'iris': {
+        'same_numa':    (0, 2),    # TODO verify
+        'cross_socket': (0, 1),    # TODO verify
+    },
+}
+
+# Cores per node: each job reserves the whole node (2 tasks x cores/2), so that
+# `srun --cpu-bind=map_cpu` may pin the ranks on *any* core of the node.
+CORES_PER_NODE = {'aion': 128, 'iris': 28}
+
+
+def _as_module_dict(m):
+    return m if isinstance(m, dict) else {'name': m, 'collection': False,
+                                          'path': None}
+
+
+# ---------------------------------------------------------------------------
+# Reference values, filled in after measuring:
+#   (partition, source, placement) -> {'latency' | 'bandwidth': (ref, lower, upper)}
+# lower/upper are relative thresholds, e.g. (2.3, -0.1, 0.2) accepts
+# -10% / +20%. Missing entries disable the check (the value is just logged).
+# ---------------------------------------------------------------------------
+REFERENCES = {
+    # ('aion:batch', 'generic', 'same_numa'): {'latency': (2.3, -0.2, 0.2)},
+}
+
+
+class OSURunBase(rfm.RunOnlyRegressionTest):
+    """Common settings: 2 ranks on one node, pinned to chosen cores."""
+    valid_systems = ['aion:batch', 'iris:batch']
+    valid_prog_environs = ['builtin']
+    num_tasks = 2
+    num_tasks_per_node = 2
+    exclusive_access = True
+    time_limit = '10m'
+    maintainers = ['your.name@uni.lu']
+
+    placement = parameter(['same_numa', 'same_socket', 'cross_socket'])
+    source = variable(str, value='')      # set by the concrete classes
+    binary = variable(str, value='')      # osu_latency / osu_bw
+    metric = variable(str, value='')      # latency / bandwidth
+    unit = variable(str, value='')
+
+    @run_after('setup')
+    def configure_run(self):
+        osu = self.osu_build              # fixture, defined in subclasses
+
+        # Binaries + environment
+        mods = list(osu.modules_to_load)
+        if any(isinstance(m, dict) for m in mods):
+            # ReFrame refuses lists mixing str and dict entries
+            mods = [_as_module_dict(m) for m in mods]
+        self.modules = mods
+        pt2pt_dir = osu.pt2pt_dir
+        self.executable = (os.path.join(pt2pt_dir, self.binary)
+                           if pt2pt_dir else self.binary)
+
+        # Placement
+        cores = PLACEMENTS.get(self.current_system.name, {}).get(
+            self.placement)
+        self.skip_if(cores is None,
+                     f'placement {self.placement!r} not defined on '
+                     f'{self.current_system.name}')
+        ncores = CORES_PER_NODE[self.current_system.name]
+        self.job.options += [f'--cpus-per-task={ncores // 2}']
+        self.job.launcher.options = [
+            f'--cpu-bind=map_cpu:{cores[0]},{cores[1]}'
+        ]
+
+        # Reference values
+        key = (self.current_partition.fullname, self.source, self.placement)
+        ref = REFERENCES.get(key, {}).get(self.metric)
+        if ref is None:
+            ref = (0, None, None)
+        self.reference = {
+            self.current_partition.fullname: {
+                self.metric: (*ref, self.unit)
+            }
+        }
+
+
+class OSULatencyBase(OSURunBase):
+    descr = f'osu_latency, {LAT_SIZE} B'
+    binary = 'osu_latency'
+    metric = 'latency'
+    unit = 'us'
+    tags = {'osu', 'latency'}
+    executable_opts = ['-m', f'{LAT_SIZE}:{LAT_SIZE}']
+
+    @sanity_function
+    def assert_result(self):
+        return sn.assert_found(rf'^{LAT_SIZE}\s+\S+', self.stdout)
+
+    @performance_function('us', perf_key='latency')
+    def extract_latency(self):
+        return sn.extractsingle(rf'^{LAT_SIZE}\s+(\S+)', self.stdout, 1, float)
+
+
+class OSUBandwidthBase(OSURunBase):
+    descr = f'osu_bw, {BW_SIZE} B'
+    binary = 'osu_bw'
+    metric = 'bandwidth'
+    unit = 'MB/s'
+    tags = {'osu', 'bandwidth'}
+    executable_opts = ['-m', f'{BW_SIZE}:{BW_SIZE}']
+
+    @sanity_function
+    def assert_result(self):
+        return sn.assert_found(rf'^{BW_SIZE}\s+\S+', self.stdout)
+
+    @performance_function('MB/s', perf_key='bandwidth')
+    def extract_bandwidth(self):
+        return sn.extractsingle(rf'^{BW_SIZE}\s+(\S+)', self.stdout, 1, float)
+
+
+# --------------------------- concrete tests --------------------------------
+@rfm.simple_test
+class OSULatencyGeneric(OSULatencyBase):
+    source = 'generic'
+    osu_build = fixture(OSUBuildGeneric, scope='environment')
+
+
+@rfm.simple_test
+class OSULatencyEasyBuild(OSULatencyBase):
+    source = 'easybuild'
+    osu_build = fixture(OSUBuildEasyBuild, scope='environment')
+
+
+@rfm.simple_test
+class OSULatencyModule(OSULatencyBase):
+    source = 'module'
+    osu_build = fixture(OSUExistingModule, scope='environment')
+
+
+@rfm.simple_test
+class OSUBandwidthGeneric(OSUBandwidthBase):
+    source = 'generic'
+    osu_build = fixture(OSUBuildGeneric, scope='environment')
+
+
+@rfm.simple_test
+class OSUBandwidthEasyBuild(OSUBandwidthBase):
+    source = 'easybuild'
+    osu_build = fixture(OSUBuildEasyBuild, scope='environment')
+
+
+@rfm.simple_test
+class OSUBandwidthModule(OSUBandwidthBase):
+    source = 'module'
+    osu_build = fixture(OSUExistingModule, scope='environment')

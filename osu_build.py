@@ -32,7 +32,7 @@ BINARIES = ['osu_latency', 'osu_bw']
 class OSUBuildBase(rfm.CompileOnlyRegressionTest):
     """Common settings of the three binary sources."""
     descr = 'OSU Micro-Benchmarks: obtaining the binaries'
-    valid_systems = ['iris:local', 'aion:local']  # adapt to your config
+    valid_systems = ['iris:batch', 'aion:batch']  # adapt to your config
     valid_prog_environs = ['builtin']
     build_locally = True
     maintainers = ['your.name@uni.lu']
@@ -132,7 +132,7 @@ class OSUExistingModule(rfm.RunOnlyRegressionTest):
     Only checks that the module loads and the binaries can be found.
     """
     descr = 'OSU Micro-Benchmarks: existing module'
-    valid_systems = ['iris:local', 'aion:local']
+    valid_systems = ['iris:batch', 'aion:batch']
     valid_prog_environs = ['builtin']
     maintainers = ['your.name@uni.lu']
     tags = {'osu', 'build', 'module'}

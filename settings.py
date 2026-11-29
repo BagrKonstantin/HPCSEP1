@@ -7,10 +7,12 @@ site_configuration = {
             'modules_system': 'lmod',
             'partitions': [
                 {
-                    'name': 'local',
-                    'scheduler': 'local',
-                    'launcher': 'local',
+                    'name': 'batch',
+                    'scheduler': 'slurm',
+                    'launcher': 'srun',
                     'environs': ['builtin'],
+                    # Add e.g. '--account=<project>' here if needed
+                    'access': ['--partition=batch', '--qos=normal'],
                 },
             ],
         },
@@ -20,11 +22,13 @@ site_configuration = {
             'hostnames': [r'iris-.*'],
             'modules_system': 'lmod',
             'partitions': [
-                {
-                    'name': 'local',
-                    'scheduler': 'local',
-                    'launcher': 'local',
+                {   
+                    'name': 'batch',
+                    'scheduler': 'slurm',
+                    'launcher': 'srun',
                     'environs': ['builtin'],
+                    # Add e.g. '--account=<project>' here if needed
+                    'access': ['--partition=batch', '--qos=normal'],
                 },
             ],
         },
