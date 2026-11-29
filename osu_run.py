@@ -46,6 +46,12 @@ PLACEMENTS = {
     },
 }
 
+# Expected number of NUMA nodes per compute node. A node with a different NUMA
+# configuration (e.g. another NPS setting) changes which cores are "local" to
+# each other, so the placements would no longer mean the same thing: such a
+# node fails the sanity check with an explicit message.
+EXPECTED_NUMA_NODES = {'aion': 8}
+
 # Cores per node: each job reserves the whole node (2 tasks x cores/2), so that
 # `srun --cpu-bind=map_cpu` may pin the ranks on *any* core of the node.
 CORES_PER_NODE = {'aion': 128, 'iris': 28}
@@ -125,6 +131,10 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
         self.executable = (os.path.join(pt2pt_dir, self.binary)
                            if pt2pt_dir else self.binary)
 
+        # Record the node's NUMA layout in the job output (checked in sanity)
+        self.prerun_cmds = ['hostname',
+                            'lscpu | grep -E "^NUMA node\\(s\\)"']
+
         # Placement
         cores = PLACEMENTS.get(self.current_system.name, {}).get(
             self.placement)
@@ -149,6 +159,18 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
         }
 
 
+    def assert_topology(self):
+        """Fail clearly if the node has an unexpected NUMA layout."""
+        n = EXPECTED_NUMA_NODES.get(self.current_system.name)
+        if n is None:
+            return sn.assert_true(True)
+        return sn.assert_found(
+            rf'^NUMA node\(s\):\s+{n}\s*$', self.stdout,
+            msg=f'node does not have {n} NUMA nodes '
+                f'(different NPS/NUMA setting?)'
+        )
+
+
 class OSULatencyBase(OSURunBase):
     descr = f'osu_latency, {LAT_SIZE} B'
     binary = 'osu_latency'
@@ -159,7 +181,10 @@ class OSULatencyBase(OSURunBase):
 
     @sanity_function
     def assert_result(self):
-        return sn.assert_found(rf'^{LAT_SIZE}\s+\S+', self.stdout)
+        return sn.all([
+            self.assert_topology(),
+            sn.assert_found(rf'^{LAT_SIZE}\s+\S+', self.stdout),
+        ])
 
     @performance_function('us', perf_key='latency')
     def extract_latency(self):
@@ -176,7 +201,10 @@ class OSUBandwidthBase(OSURunBase):
 
     @sanity_function
     def assert_result(self):
-        return sn.assert_found(rf'^{BW_SIZE}\s+\S+', self.stdout)
+        return sn.all([
+            self.assert_topology(),
+            sn.assert_found(rf'^{BW_SIZE}\s+\S+', self.stdout),
+        ])
 
     @performance_function('MB/s', perf_key='bandwidth')
     def extract_bandwidth(self):

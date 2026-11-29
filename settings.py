@@ -22,8 +22,11 @@ def _partition():
     }
 
 
-# One line per performance variable, fields separated by '|'.
-# ReFrame writes a header line with the column names into every log file.
+# One line per test, fields separated by '|'. ReFrame writes a header line
+# with the column names into every log file.
+# The performance variables go last: %(check_perfvalues)s is expanded by
+# ReFrame using PERFVAR_FORMAT, once per performance variable (each of our
+# tests has exactly one: latency or bandwidth).
 PERFLOG_FORMAT = '|'.join([
     '%(check_job_completion_time)s',
     '%(check_system)s',
@@ -32,13 +35,16 @@ PERFLOG_FORMAT = '|'.join([
     '%(check_source)s',        # generic | easybuild | module
     '%(check_placement)s',     # same_l3 | same_numa | same_socket | ...
     '%(check_job_nodelist)s',
+    '%(check_result)s',        # pass | fail
+    '%(check_perfvalues)s',
+])
+PERFVAR_FORMAT = '|'.join([
     '%(check_perf_var)s',      # latency | bandwidth
     '%(check_perf_value)s',
     '%(check_perf_unit)s',
     '%(check_perf_ref)s',
     '%(check_perf_lower_thres)s',
     '%(check_perf_upper_thres)s',
-    '%(check_result)s',
 ])
 
 site_configuration = {
@@ -75,6 +81,7 @@ site_configuration = {
                     'prefix': '%(check_system)s/%(check_partition)s',
                     'level': 'info',
                     'format': PERFLOG_FORMAT,
+                    'format_perfvars': PERFVAR_FORMAT,
                     'append': True,
                 },
             ],
