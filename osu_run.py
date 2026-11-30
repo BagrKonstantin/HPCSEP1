@@ -41,8 +41,8 @@ PLACEMENTS = {
         'cross_socket': (0, 64),   # socket 0 and socket 1
     },
     'iris': {
-        'same_numa':    (0, 2),    # TODO verify
-        'cross_socket': (0, 1),    # TODO verify
+        'same_numa':    (0, 2),    # same socket (same NUMA)
+        'cross_socket': (0, 1),    # socket 0 and socket 1
     },
 }
 
@@ -50,7 +50,7 @@ PLACEMENTS = {
 # configuration (e.g. another NPS setting) changes which cores are "local" to
 # each other, so the placements would no longer mean the same thing: such a
 # node fails the sanity check with an explicit message.
-EXPECTED_NUMA_NODES = {'aion': 8}
+EXPECTED_NUMA_NODES = {'aion': 8, 'iris': 2}
 
 # Cores per node: each job reserves the whole node (2 tasks x cores/2), so that
 # `srun --cpu-bind=map_cpu` may pin the ranks on *any* core of the node.
@@ -89,36 +89,37 @@ _AION = {
     },
 }
 
-REFERENCES = {}
-for _src, _places in _AION.items():
-    for _place, (_lat, _bw) in _places.items():
-        REFERENCES[('aion:batch', _src, _place)] = {
-            # relative thresholds: (reference, lower, upper)
-            'latency':   (_lat, -0.2, 0.1),
-            'bandwidth': (_bw, -0.1, 0.2),
-        }
 # TODO: Iris references once its placements are verified.
+_IRIS = {
+    'generic': {},
+    'easybuild': {},
+    'module': {},
+} 
 
+REFERENCES = {}
+for _sys_part, _data in [('aion:batch', _AION), ('iris:batch', _IRIS)]:
+    for _src, _places in _data.items():
+        for _place, (_lat, _bw) in _places.items():
+            REFERENCES[(_sys_part, _src, _place)] = {
+                'latency':   (_lat, -0.2, 0.1),
+                'bandwidth': (_bw, -0.1, 0.2),
+            }
 
 class OSURunBase(rfm.RunOnlyRegressionTest):
-    """Common settings: 2 ranks on one node, pinned to chosen cores."""
+    """Common environment, binary resolution, topology check, and references."""
     valid_systems = ['aion:batch', 'iris:batch']
     valid_prog_environs = ['builtin']
-    num_tasks = 2
-    num_tasks_per_node = 2
     exclusive_access = True
     time_limit = '10m'
     maintainers = ['your.name@uni.lu']
 
-    placement = parameter(['same_l3', 'same_numa', 'same_socket',
-                           'cross_socket'])
-    source = variable(str, value='')      # set by the concrete classes
+    source = variable(str, value='')      # set by the concrete classes: generic / easybuild / module
     binary = variable(str, value='')      # osu_latency / osu_bw
     metric = variable(str, value='')      # latency / bandwidth
     unit = variable(str, value='')
 
     @run_after('setup')
-    def configure_run(self):
+    def configure_common(self):
         osu = self.osu_build              # fixture, defined in subclasses
 
         # Binaries + environment
@@ -135,17 +136,17 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
         self.prerun_cmds = ['hostname',
                             'lscpu | grep -E "^NUMA node\\(s\\)"']
 
-        # Placement
-        cores = PLACEMENTS.get(self.current_system.name, {}).get(
-            self.placement)
-        self.skip_if(cores is None,
-                     f'placement {self.placement!r} not defined on '
-                     f'{self.current_system.name}')
-        ncores = CORES_PER_NODE[self.current_system.name]
-        self.job.options += [f'--cpus-per-task={ncores // 2}']
-        self.job.launcher.options = [
-            f'--cpu-bind=map_cpu:{cores[0]},{cores[1]}'
-        ]
+    #    Placement
+    #    cores = PLACEMENTS.get(self.current_system.name, {}).get(
+    #        self.placement)
+    #    self.skip_if(cores is None,
+    #                 f'placement {self.placement!r} not defined on '
+    #                 f'{self.current_system.name}')
+    #    ncores = CORES_PER_NODE[self.current_system.name]
+    #    self.job.options += [f'--cpus-per-task={ncores // 2}']
+    #    self.job.launcher.options = [
+    #        f'--cpu-bind=map_cpu:{cores[0]},{cores[1]}'
+    #    ]
 
         # Reference values
         key = (self.current_partition.fullname, self.source, self.placement)
@@ -157,7 +158,6 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
                 self.metric: (*ref, self.unit)
             }
         }
-
 
     def assert_topology(self):
         """Fail clearly if the node has an unexpected NUMA layout."""
@@ -171,7 +171,40 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
         )
 
 
-class OSULatencyBase(OSURunBase):
+class OSUIntraNodeBase(OSURunBase):
+    """2 MPI ranks on 1 node, pinned to specific cores."""
+    num_tasks = 2
+    num_tasks_per_node = 2
+    placement = parameter(['same_l3', 'same_numa', 'same_socket',
+                           'cross_socket'])
+
+    @run_after('setup')
+    def configure_intra_placement(self):
+        cores = PLACEMENTS.get(self.current_system.name, {}).get(
+            self.placement)
+        self.skip_if(cores is None,
+                     f'placement {self.placement!r} not defined on '
+                     f'{self.current_system.name}')
+        ncores = CORES_PER_NODE[self.current_system.name]
+        self.job.options += [f'--cpus-per-task={ncores // 2}']
+        self.job.launcher.options = [
+            f'--cpu-bind=map_cpu:{cores[0]},{cores[1]}'
+        ]
+
+class OSUCrossNodeBase(OSURunBase):
+    """2 MPI ranks across 2 separate nodes (1 rank per node on Core 0)."""
+    num_tasks = 2
+    num_tasks_per_node = 1
+    placement = parameter(['cross_node'])
+
+    @run_after('setup')
+    def configure_inter_placement(self):
+        ncores = CORES_PER_NODE[self.current_system.name]
+        self.job.options += [f'--cpus-per-task={ncores}']
+        self.job.launcher.options = ['--cpu-bind=map_cpu:0']        
+
+
+class OSULatencyMixin(rfm.RegressionMixin):
     descr = f'osu_latency, {LAT_SIZE} B'
     binary = 'osu_latency'
     metric = 'latency'
@@ -191,7 +224,7 @@ class OSULatencyBase(OSURunBase):
         return sn.extractsingle(rf'^{LAT_SIZE}\s+(\S+)', self.stdout, 1, float)
 
 
-class OSUBandwidthBase(OSURunBase):
+class OSUBandwidthMixin(rfm.RegressionMixin):
     descr = f'osu_bw, {BW_SIZE} B'
     binary = 'osu_bw'
     metric = 'bandwidth'
@@ -211,38 +244,76 @@ class OSUBandwidthBase(OSURunBase):
         return sn.extractsingle(rf'^{BW_SIZE}\s+(\S+)', self.stdout, 1, float)
 
 
-# --------------------------- concrete tests --------------------------------
+# --------------------------- Intra-node concrete tests --------------------------------
 @rfm.simple_test
-class OSULatencyGeneric(OSULatencyBase):
+class OSULatencyGeneric(OSUIntraNodeBase, OSULatencyMixin):
     source = 'generic'
     osu_build = fixture(OSUBuildGeneric, scope='environment')
 
 
 @rfm.simple_test
-class OSULatencyEasyBuild(OSULatencyBase):
+class OSULatencyEasyBuild(OSUIntraNodeBase, OSULatencyMixin):
     source = 'easybuild'
     osu_build = fixture(OSUBuildEasyBuild, scope='environment')
 
 
 @rfm.simple_test
-class OSULatencyModule(OSULatencyBase):
+class OSULatencyModule(OSUIntraNodeBase, OSULatencyMixin):
     source = 'module'
     osu_build = fixture(OSUExistingModule, scope='environment')
 
 
 @rfm.simple_test
-class OSUBandwidthGeneric(OSUBandwidthBase):
+class OSUBandwidthGeneric(OSUIntraNodeBase, OSUBandwidthMixin):
     source = 'generic'
     osu_build = fixture(OSUBuildGeneric, scope='environment')
 
 
 @rfm.simple_test
-class OSUBandwidthEasyBuild(OSUBandwidthBase):
+class OSUBandwidthEasyBuild(OSUIntraNodeBase, OSUBandwidthMixin):
     source = 'easybuild'
     osu_build = fixture(OSUBuildEasyBuild, scope='environment')
 
 
 @rfm.simple_test
-class OSUBandwidthModule(OSUBandwidthBase):
+class OSUBandwidthModule(OSUIntraNodeBase, OSUBandwidthMixin):
+    source = 'module'
+    osu_build = fixture(OSUExistingModule, scope='environment')
+
+
+# --------------------------- Inter-node concrete tests --------------------------------
+
+@rfm.simple_test
+class OSULatencyCrossNodeGeneric(OSUCrossNodeBase, OSULatencyMixin):
+    source = 'generic'
+    osu_build = fixture(OSUBuildGeneric, scope='environment')
+
+
+@rfm.simple_test
+class OSULatencyCrossNodeEasyBuild(OSUCrossNodeBase, OSULatencyMixin):
+    source = 'easybuild'
+    osu_build = fixture(OSUBuildEasyBuild, scope='environment')
+
+
+@rfm.simple_test
+class OSULatencyCrossNodeModule(OSUCrossNodeBase, OSULatencyMixin):
+    source = 'module'
+    osu_build = fixture(OSUExistingModule, scope='environment')
+
+
+@rfm.simple_test
+class OSUBandwidthCrossNodeGeneric(OSUCrossNodeBase, OSUBandwidthMixin):
+    source = 'generic'
+    osu_build = fixture(OSUBuildGeneric, scope='environment')
+
+
+@rfm.simple_test
+class OSUBandwidthCrossNodeEasyBuild(OSUCrossNodeBase, OSUBandwidthMixin):
+    source = 'easybuild'
+    osu_build = fixture(OSUBuildEasyBuild, scope='environment')
+
+
+@rfm.simple_test
+class OSUBandwidthCrossNodeModule(OSUCrossNodeBase, OSUBandwidthMixin):
     source = 'module'
     osu_build = fixture(OSUExistingModule, scope='environment')

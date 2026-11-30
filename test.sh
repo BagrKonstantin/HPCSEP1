@@ -3,7 +3,6 @@
 #SBATCH -n 1
 #SBATCH --time=0-01:00:00
 #SBATCH -p batch
-#SBATCH --reservation=mpi_course
 #SBATCH --qos normal
 
 module load env/testing/2025a
