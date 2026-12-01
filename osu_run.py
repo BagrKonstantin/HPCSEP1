@@ -68,24 +68,30 @@ def _as_module_dict(m):
 # lower/upper are relative thresholds, e.g. (2.3, -0.1, 0.2) accepts
 # -10% / +20%. Missing entries disable the check (the value is just logged).
 # ---------------------------------------------------------------------------
-# Aion, measured 2026-11-29: mean of 5 repeats per source/placement.
+# Aion, measured 2026-12-01: mean of 5 repeats per source/placement.
 # Values: (latency_us, bandwidth_MBps).
 # 'same_numa' (cores 0,4) not measured yet: no check until it is added.
 _AION = {
     'generic': {
-        'same_l3':      (0.58, 14623),
-        'same_socket':  (2.32, 11951),
-        'cross_socket': (3.79, 9552),
+        'same_l3':      (0.58, 14408),
+        'same_numa':    (2.27, 11433),
+        'same_socket':  (2.33, 11568),
+        'cross_socket': (3.77, 9468),
+        'cross_node':   (4.80, 12325),
     },
     'easybuild': {
-        'same_l3':      (0.58, 14582),
-        'same_socket':  (2.33, 11947),
-        'cross_socket': (3.79, 9483),
+        'same_l3':      (0.59, 15124),
+        'same_numa':    (2.25, 12882),
+        'same_socket':  (2.33, 13001),
+        'cross_socket': (3.79, 9425),
+        'cross_node':   (4.71, 12326),
     },
     'module': {
-        'same_l3':      (0.58, 14499),
-        'same_socket':  (2.33, 11951),
-        'cross_socket': (3.79, 9478),
+        'same_l3':      (0.59, 14269),
+        'same_numa':    (2.26, 11416),
+        'same_socket':  (2.35, 11470),
+        'cross_socket': (3.78, 9412),
+        'cross_node':   (4.58, 12326),
     },
 }
 
@@ -205,12 +211,14 @@ class OSUCrossNodeBase(OSURunBase):
 
 
 class OSULatencyMixin(rfm.RegressionMixin):
-    descr = f'osu_latency, {LAT_SIZE} B'
-    binary = 'osu_latency'
-    metric = 'latency'
-    unit = 'us'
-    tags = {'osu', 'latency'}
-    executable_opts = ['-m', f'{LAT_SIZE}:{LAT_SIZE}']
+    @run_after('init')
+    def setup_latency(self):
+        self.descr = f'osu_latency, {LAT_SIZE} B'
+        self.binary = 'osu_latency'
+        self.metric = 'latency'
+        self.unit = 'us'
+        self.tags |= {'osu', 'latency'}
+        self.executable_opts = ['-m', f'{LAT_SIZE}:{LAT_SIZE}']
 
     @sanity_function
     def assert_result(self):
@@ -225,12 +233,14 @@ class OSULatencyMixin(rfm.RegressionMixin):
 
 
 class OSUBandwidthMixin(rfm.RegressionMixin):
-    descr = f'osu_bw, {BW_SIZE} B'
-    binary = 'osu_bw'
-    metric = 'bandwidth'
-    unit = 'MB/s'
-    tags = {'osu', 'bandwidth'}
-    executable_opts = ['-m', f'{BW_SIZE}:{BW_SIZE}']
+    @run_after('init')
+    def setup_bandwidth(self):
+        self.descr = f'osu_bw, {BW_SIZE} B'
+        self.binary = 'osu_bw'
+        self.metric = 'bandwidth'
+        self.unit = 'MB/s'
+        self.tags |= {'osu', 'bandwidth'}
+        self.executable_opts = ['-m', f'{BW_SIZE}:{BW_SIZE}']
 
     @sanity_function
     def assert_result(self):
