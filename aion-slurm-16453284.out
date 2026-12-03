@@ -1,0 +1,188 @@
+
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -c osu_run.py -r --performance-report --report-file reports/report-20261202-103849.json'
+  launched by:       kbagrianskii@aion-0134
+  working directory: '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1'
+  settings files:    '<builtin>', '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1/settings.py'
+  selected system:   'aion'
+  check search path: '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1/osu_run.py'
+  stage directory:   '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1/stage'
+  output directory:  '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1/output'
+  log files:         
+  results database:  [off] '/home/users/kbagrianskii/.reframe/reports/results.db'
+
+[==========] Running 33 check(s)
+[==========] Started on Wed Dec  2 10:38:51 2026+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OSUBuildGeneric ~aion:batch+builtin /21a95ffa @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBuildEasyBuild ~aion:batch+builtin /4dbb9e67 @aion:batch+builtin
+[ [32mRUN     [0m ] OSUExistingModule ~aion:batch+builtin /942dc501 @aion:batch+builtin
+[ [32m      OK[0m ] ( 1/33) OSUExistingModule ~aion:batch+builtin /942dc501 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyModule %placement=same_l3 /c2f75180 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyModule %placement=same_numa /6df6f6b2 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyModule %placement=same_socket /9c7f012c @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyModule %placement=cross_socket /9c4cf048 @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthModule %placement=same_l3 /39cd3b3e @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthModule %placement=same_numa /938af1d1 @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthModule %placement=same_socket /61d5dd67 @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthModule %placement=cross_socket /0bae24ea @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyCrossNodeModule %placement=cross_node /4e5af47b @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthCrossNodeModule %placement=cross_node /ff3bef20 @aion:batch+builtin
+[ [32m      OK[0m ] ( 2/33) OSULatencyModule %placement=same_l3 /c2f75180 @aion:batch+builtin
+P: latency: 0.58 us (r:0.59, l:-0.2, u:0.1)
+[ [32m      OK[0m ] ( 3/33) OSULatencyModule %placement=same_numa /6df6f6b2 @aion:batch+builtin
+P: latency: 2.25 us (r:2.26, l:-0.2, u:0.1)
+[ [32m      OK[0m ] ( 4/33) OSULatencyModule %placement=same_socket /9c7f012c @aion:batch+builtin
+P: latency: 2.32 us (r:2.35, l:-0.2, u:0.1)
+[ [32m      OK[0m ] ( 5/33) OSULatencyModule %placement=cross_socket /9c4cf048 @aion:batch+builtin
+P: latency: 3.76 us (r:3.78, l:-0.2, u:0.1)
+[ [32m      OK[0m ] ( 6/33) OSUBandwidthModule %placement=same_l3 /39cd3b3e @aion:batch+builtin
+P: bandwidth: 14769.05 MB/s (r:14269, l:-0.1, u:0.2)
+[ [32m      OK[0m ] ( 7/33) OSUBandwidthModule %placement=same_numa /938af1d1 @aion:batch+builtin
+P: bandwidth: 11741.76 MB/s (r:11416, l:-0.1, u:0.2)
+[ [32m      OK[0m ] ( 8/33) OSUBandwidthModule %placement=same_socket /61d5dd67 @aion:batch+builtin
+P: bandwidth: 12105.89 MB/s (r:11470, l:-0.1, u:0.2)
+[ [32m      OK[0m ] ( 9/33) OSUBandwidthModule %placement=cross_socket /0bae24ea @aion:batch+builtin
+P: bandwidth: 9487.86 MB/s (r:9412, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (10/33) OSULatencyCrossNodeModule %placement=cross_node /4e5af47b @aion:batch+builtin
+P: latency: 4.35 us (r:4.58, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (11/33) OSUBandwidthCrossNodeModule %placement=cross_node /ff3bef20 @aion:batch+builtin
+P: bandwidth: 12326.38 MB/s (r:12326, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (12/33) OSUBuildGeneric ~aion:batch+builtin /21a95ffa @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyGeneric %placement=same_l3 /1bf8d6cd @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyGeneric %placement=same_numa /9754f0df @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyGeneric %placement=same_socket /8ebebee5 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyGeneric %placement=cross_socket /bda86eff @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthGeneric %placement=same_l3 /be532598 @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthGeneric %placement=same_numa /5a6ae90d @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthGeneric %placement=same_socket /01ba0f5f @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthGeneric %placement=cross_socket /3d3587e1 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyCrossNodeGeneric %placement=cross_node /66519e82 @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthCrossNodeGeneric %placement=cross_node /280860c5 @aion:batch+builtin
+[ [32m      OK[0m ] (13/33) OSULatencyGeneric %placement=same_l3 /1bf8d6cd @aion:batch+builtin
+P: latency: 0.59 us (r:0.58, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (14/33) OSULatencyGeneric %placement=same_numa /9754f0df @aion:batch+builtin
+P: latency: 2.25 us (r:2.27, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (15/33) OSULatencyGeneric %placement=same_socket /8ebebee5 @aion:batch+builtin
+P: latency: 2.33 us (r:2.33, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (16/33) OSULatencyGeneric %placement=cross_socket /bda86eff @aion:batch+builtin
+P: latency: 3.77 us (r:3.77, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (17/33) OSUBandwidthGeneric %placement=same_l3 /be532598 @aion:batch+builtin
+P: bandwidth: 14611.67 MB/s (r:14408, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (18/33) OSUBandwidthGeneric %placement=same_numa /5a6ae90d @aion:batch+builtin
+P: bandwidth: 11673.35 MB/s (r:11433, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (19/33) OSUBandwidthGeneric %placement=same_socket /01ba0f5f @aion:batch+builtin
+P: bandwidth: 12043.32 MB/s (r:11568, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (20/33) OSUBandwidthGeneric %placement=cross_socket /3d3587e1 @aion:batch+builtin
+P: bandwidth: 9493.72 MB/s (r:9468, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (21/33) OSULatencyCrossNodeGeneric %placement=cross_node /66519e82 @aion:batch+builtin
+P: latency: 3.94 us (r:4.8, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (22/33) OSUBandwidthCrossNodeGeneric %placement=cross_node /280860c5 @aion:batch+builtin
+P: bandwidth: 12328.79 MB/s (r:12325, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (23/33) OSUBuildEasyBuild ~aion:batch+builtin /4dbb9e67 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyEasyBuild %placement=same_l3 /d5323149 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyEasyBuild %placement=same_numa /2e869d7d @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyEasyBuild %placement=same_socket /85eed527 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyEasyBuild %placement=cross_socket /a443dbed @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthEasyBuild %placement=same_l3 /88b7f95f @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthEasyBuild %placement=same_numa /69d5a49d @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthEasyBuild %placement=same_socket /e22fb91d @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthEasyBuild %placement=cross_socket /fd85bba5 @aion:batch+builtin
+[ [32mRUN     [0m ] OSULatencyCrossNodeEasyBuild %placement=cross_node /6bc5c6a5 @aion:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node /5c6ada09 @aion:batch+builtin
+[ [32m      OK[0m ] (24/33) OSULatencyEasyBuild %placement=same_l3 /d5323149 @aion:batch+builtin
+P: latency: 0.58 us (r:0.59, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (25/33) OSULatencyEasyBuild %placement=same_numa /2e869d7d @aion:batch+builtin
+P: latency: 2.25 us (r:2.25, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (26/33) OSULatencyEasyBuild %placement=same_socket /85eed527 @aion:batch+builtin
+P: latency: 2.32 us (r:2.33, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (27/33) OSULatencyEasyBuild %placement=cross_socket /a443dbed @aion:batch+builtin
+P: latency: 3.79 us (r:3.79, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (28/33) OSUBandwidthEasyBuild %placement=same_l3 /88b7f95f @aion:batch+builtin
+P: bandwidth: 14680.42 MB/s (r:15124, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (29/33) OSUBandwidthEasyBuild %placement=same_numa /69d5a49d @aion:batch+builtin
+P: bandwidth: 11706.25 MB/s (r:12882, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (30/33) OSUBandwidthEasyBuild %placement=same_socket /e22fb91d @aion:batch+builtin
+P: bandwidth: 12042.04 MB/s (r:13001, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (31/33) OSUBandwidthEasyBuild %placement=cross_socket /fd85bba5 @aion:batch+builtin
+P: bandwidth: 9531.51 MB/s (r:9425, l:-0.1, u:0.2)
+[ [32m      OK[0m ] (32/33) OSULatencyCrossNodeEasyBuild %placement=cross_node /6bc5c6a5 @aion:batch+builtin
+P: latency: 4.34 us (r:4.71, l:-0.2, u:0.1)
+[ [32m      OK[0m ] (33/33) OSUBandwidthCrossNodeEasyBuild %placement=cross_node /5c6ada09 @aion:batch+builtin
+P: bandwidth: 12326.03 MB/s (r:12326, l:-0.1, u:0.2)
+[----------] all spawned checks have finished
+
+[ [32m PASSED [0m ] Ran 33/33 test case(s) from 33 check(s) (0 failure(s), 0 skipped, 0 aborted)
+[==========] Finished on Wed Dec  2 10:44:51 2026+0100
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                                 │ sysenv             │ job_nodelist     │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OSULatencyGeneric %placement=same_l3                 │ aion:batch+builtin │ aion-0304        │ latency   │ us      │    0.59 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=same_numa               │ aion:batch+builtin │ aion-0304        │ latency   │ us      │    2.25 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=same_socket             │ aion:batch+builtin │ aion-0304        │ latency   │ us      │    2.33 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=cross_socket            │ aion:batch+builtin │ aion-0304        │ latency   │ us      │    3.77 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=same_l3               │ aion:batch+builtin │ aion-0091        │ latency   │ us      │    0.58 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=same_numa             │ aion:batch+builtin │ aion-0091        │ latency   │ us      │    2.25 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=same_socket           │ aion:batch+builtin │ aion-0091        │ latency   │ us      │    2.32 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=cross_socket          │ aion:batch+builtin │ aion-0091        │ latency   │ us      │    3.79 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=same_l3                  │ aion:batch+builtin │ aion-0295        │ latency   │ us      │    0.58 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=same_numa                │ aion:batch+builtin │ aion-0091        │ latency   │ us      │    2.25 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=same_socket              │ aion:batch+builtin │ aion-0091        │ latency   │ us      │    2.32 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=cross_socket             │ aion:batch+builtin │ aion-0295        │ latency   │ us      │    3.76 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=same_l3               │ aion:batch+builtin │ aion-0304        │ bandwidth │ MB/s    │ 14611.7 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=same_numa             │ aion:batch+builtin │ aion-0304        │ bandwidth │ MB/s    │ 11673.4 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=same_socket           │ aion:batch+builtin │ aion-0304        │ bandwidth │ MB/s    │ 12043.3 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=cross_socket          │ aion:batch+builtin │ aion-0304        │ bandwidth │ MB/s    │ 9493.72 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=same_l3             │ aion:batch+builtin │ aion-0091        │ bandwidth │ MB/s    │ 14680.4 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=same_numa           │ aion:batch+builtin │ aion-0091        │ bandwidth │ MB/s    │ 11706.2 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=same_socket         │ aion:batch+builtin │ aion-0091        │ bandwidth │ MB/s    │   12042 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=cross_socket        │ aion:batch+builtin │ aion-0091        │ bandwidth │ MB/s    │ 9531.51 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=same_l3                │ aion:batch+builtin │ aion-0091        │ bandwidth │ MB/s    │   14769 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=same_numa              │ aion:batch+builtin │ aion-0295        │ bandwidth │ MB/s    │ 11741.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=same_socket            │ aion:batch+builtin │ aion-0091        │ bandwidth │ MB/s    │ 12105.9 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=cross_socket           │ aion:batch+builtin │ aion-0295        │ bandwidth │ MB/s    │ 9487.86 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeGeneric %placement=cross_node     │ aion:batch+builtin │ aion-[0295,0304] │ latency   │ us      │    3.94 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeEasyBuild %placement=cross_node   │ aion:batch+builtin │ aion-[0091,0295] │ latency   │ us      │    4.34 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeModule %placement=cross_node      │ aion:batch+builtin │ aion-[0091,0295] │ latency   │ us      │    4.35 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeGeneric %placement=cross_node   │ aion:batch+builtin │ aion-[0178,0180] │ bandwidth │ MB/s    │ 12328.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeEasyBuild %placement=cross_node │ aion:batch+builtin │ aion-[0091,0295] │ bandwidth │ MB/s    │   12326 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeModule %placement=cross_node    │ aion:batch+builtin │ aion-[0091,0295] │ bandwidth │ MB/s    │ 12326.4 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>

@@ -1,0 +1,69 @@
+
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -c osu_run.py -r --performance-report --report-file reports/report-20261202-111550.json'
+  launched by:       kbagrianskii@iris-072
+  working directory: '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1'
+  settings files:    '<builtin>', '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1/settings.py'
+  selected system:   'iris'
+  check search path: '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1/osu_run.py'
+  stage directory:   '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1/stage'
+  output directory:  '/mnt/aiongpfs/users/kbagrianskii/HPCSEP1/output'
+  log files:         
+  results database:  [off] '/home/users/kbagrianskii/.reframe/reports/results.db'
+
+[==========] Running 33 check(s)
+[==========] Started on Wed Dec  2 11:15:52 2026+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OSUBuildGeneric ~iris:batch+builtin /7a6fa938 @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBuildEasyBuild ~iris:batch+builtin /b2f71b5e @iris:batch+builtin
+[ [32mRUN     [0m ] OSUExistingModule ~iris:batch+builtin /227a678a @iris:batch+builtin
+[ [32m      OK[0m ] ( 1/33) OSUExistingModule ~iris:batch+builtin /227a678a @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyModule %placement=same_l3 /c2f75180 @iris:batch+builtin
+[ [33m    SKIP[0m ] ( 2/33) OSULatencyModule %placement=same_l3 /c2f75180 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ [32mRUN     [0m ] OSULatencyModule %placement=same_numa /6df6f6b2 @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyModule %placement=same_socket /9c7f012c @iris:batch+builtin
+[ [33m    SKIP[0m ] ( 3/33) OSULatencyModule %placement=same_socket /9c7f012c @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ [32mRUN     [0m ] OSULatencyModule %placement=cross_socket /9c4cf048 @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthModule %placement=same_l3 /39cd3b3e @iris:batch+builtin
+[ [33m    SKIP[0m ] ( 4/33) OSUBandwidthModule %placement=same_l3 /39cd3b3e @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ [32mRUN     [0m ] OSUBandwidthModule %placement=same_numa /938af1d1 @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthModule %placement=same_socket /61d5dd67 @iris:batch+builtin
+[ [33m    SKIP[0m ] ( 5/33) OSUBandwidthModule %placement=same_socket /61d5dd67 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ [32mRUN     [0m ] OSUBandwidthModule %placement=cross_socket /0bae24ea @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyCrossNodeModule %placement=cross_node /4e5af47b @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthCrossNodeModule %placement=cross_node /ff3bef20 @iris:batch+builtin
+[ [32m      OK[0m ] ( 6/33) OSUBuildGeneric ~iris:batch+builtin /7a6fa938 @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyGeneric %placement=same_l3 /1bf8d6cd @iris:batch+builtin
+[ [33m    SKIP[0m ] ( 7/33) OSULatencyGeneric %placement=same_l3 /1bf8d6cd @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ [32mRUN     [0m ] OSULatencyGeneric %placement=same_numa /9754f0df @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyGeneric %placement=same_socket /8ebebee5 @iris:batch+builtin
+[ [33m    SKIP[0m ] ( 8/33) OSULatencyGeneric %placement=same_socket /8ebebee5 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ [32mRUN     [0m ] OSULatencyGeneric %placement=cross_socket /bda86eff @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthGeneric %placement=same_l3 /be532598 @iris:batch+builtin
+[ [33m    SKIP[0m ] ( 9/33) OSUBandwidthGeneric %placement=same_l3 /be532598 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ [32mRUN     [0m ] OSUBandwidthGeneric %placement=same_numa /5a6ae90d @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthGeneric %placement=same_socket /01ba0f5f @iris:batch+builtin
+[ [33m    SKIP[0m ] (10/33) OSUBandwidthGeneric %placement=same_socket /01ba0f5f @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ [32mRUN     [0m ] OSUBandwidthGeneric %placement=cross_socket /3d3587e1 @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyCrossNodeGeneric %placement=cross_node /66519e82 @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthCrossNodeGeneric %placement=cross_node /280860c5 @iris:batch+builtin
+[ [32m      OK[0m ] (11/33) OSUBuildEasyBuild ~iris:batch+builtin /b2f71b5e @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyEasyBuild %placement=same_l3 /d5323149 @iris:batch+builtin
+[ [33m    SKIP[0m ] (12/33) OSULatencyEasyBuild %placement=same_l3 /d5323149 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ [32mRUN     [0m ] OSULatencyEasyBuild %placement=same_numa /2e869d7d @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyEasyBuild %placement=same_socket /85eed527 @iris:batch+builtin
+[ [33m    SKIP[0m ] (13/33) OSULatencyEasyBuild %placement=same_socket /85eed527 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ [32mRUN     [0m ] OSULatencyEasyBuild %placement=cross_socket /a443dbed @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthEasyBuild %placement=same_l3 /88b7f95f @iris:batch+builtin
+[ [33m    SKIP[0m ] (14/33) OSUBandwidthEasyBuild %placement=same_l3 /88b7f95f @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ [32mRUN     [0m ] OSUBandwidthEasyBuild %placement=same_numa /69d5a49d @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthEasyBuild %placement=same_socket /e22fb91d @iris:batch+builtin
+[ [33m    SKIP[0m ] (15/33) OSUBandwidthEasyBuild %placement=same_socket /e22fb91d @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ [32mRUN     [0m ] OSUBandwidthEasyBuild %placement=cross_socket /fd85bba5 @iris:batch+builtin
+[ [32mRUN     [0m ] OSULatencyCrossNodeEasyBuild %placement=cross_node /6bc5c6a5 @iris:batch+builtin
+[ [32mRUN     [0m ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node /5c6ada09 @iris:batch+builtin
+[2026-12-02T12:15:52.004] error: *** JOB 6463063 ON iris-072 CANCELLED AT 2026-12-02T12:15:52 DUE TO TIME LIMIT ***
