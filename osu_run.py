@@ -176,6 +176,12 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
                 f'(different NPS/NUMA setting?)'
         )
 
+    @run_before('run')
+    def configure_iris_pmix(self):
+        if self.current_system.name == 'iris':
+            self.env_vars['PMIX_MCA_gds'] = 'hash'
+            self.job.launcher.options += ['--mpi=pmix']
+
 
 class OSUIntraNodeBase(OSURunBase):
     """2 MPI ranks on 1 node, pinned to specific cores."""
