@@ -1,0 +1,415 @@
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+[ReFrame Setup]
+  version:           4.8.4
+  command:           "/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C settings.py --system=iris -c osu_run.py -n '.*(Module|EasyBuild).*' --exec-policy=async --repeat=5 -r --performance-report"
+  launched by:       gpirani@iris-065
+  working directory: '/mnt/aiongpfs/users/gpirani/HPCSEP1'
+  settings files:    '<builtin>', 'settings.py'
+  selected system:   'iris'
+  check search path: '/mnt/aiongpfs/users/gpirani/HPCSEP1/osu_run.py'
+  stage directory:   '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage'
+  output directory:  '/mnt/aiongpfs/users/gpirani/HPCSEP1/output'
+  log files:         
+  results database:  [off] '/home/users/gpirani/.reframe/reports/results.db'
+
+[==========] Running 102 check(s)
+[==========] Started on Sat Dec  5 20:55:05 2026+0100
+
+[----------] start processing checks
+[ RUN      ] OSUBuildEasyBuild ~iris:batch+builtin /b2f71b5e @iris:batch+builtin
+[ RUN      ] OSUExistingModule ~iris:batch+builtin /227a678a @iris:batch+builtin
+[       OK ] (  1/102) OSUExistingModule ~iris:batch+builtin /227a678a @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=same_l3 %.repeat_no=0 /b59ee0ac @iris:batch+builtin
+[     SKIP ] (  2/102) OSULatencyModule %placement=same_l3 %.repeat_no=0 /b59ee0ac @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_l3 %.repeat_no=1 /22de42b6 @iris:batch+builtin
+[     SKIP ] (  3/102) OSULatencyModule %placement=same_l3 %.repeat_no=1 /22de42b6 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_l3 %.repeat_no=2 /fbb6214a @iris:batch+builtin
+[     SKIP ] (  4/102) OSULatencyModule %placement=same_l3 %.repeat_no=2 /fbb6214a @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_l3 %.repeat_no=3 /661e42d9 @iris:batch+builtin
+[     SKIP ] (  5/102) OSULatencyModule %placement=same_l3 %.repeat_no=3 /661e42d9 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_l3 %.repeat_no=4 /7225ad50 @iris:batch+builtin
+[     SKIP ] (  6/102) OSULatencyModule %placement=same_l3 %.repeat_no=4 /7225ad50 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_numa %.repeat_no=0 /bb22efc5 @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=same_numa %.repeat_no=1 /343593fd @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=same_numa %.repeat_no=2 /801733f2 @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=same_numa %.repeat_no=3 /afd9712f @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=same_numa %.repeat_no=4 /2dd4bbdc @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=same_socket %.repeat_no=0 /0d686145 @iris:batch+builtin
+[     SKIP ] (  7/102) OSULatencyModule %placement=same_socket %.repeat_no=0 /0d686145 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_socket %.repeat_no=1 /d0b1cb7c @iris:batch+builtin
+[     SKIP ] (  8/102) OSULatencyModule %placement=same_socket %.repeat_no=1 /d0b1cb7c @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_socket %.repeat_no=2 /16635e33 @iris:batch+builtin
+[     SKIP ] (  9/102) OSULatencyModule %placement=same_socket %.repeat_no=2 /16635e33 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_socket %.repeat_no=3 /4698bfd8 @iris:batch+builtin
+[     SKIP ] ( 10/102) OSULatencyModule %placement=same_socket %.repeat_no=3 /4698bfd8 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=same_socket %.repeat_no=4 /3b2ca0e9 @iris:batch+builtin
+[     SKIP ] ( 11/102) OSULatencyModule %placement=same_socket %.repeat_no=4 /3b2ca0e9 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyModule %placement=cross_socket %.repeat_no=0 /92d7eb51 @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=cross_socket %.repeat_no=1 /a8b67ed5 @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=cross_socket %.repeat_no=2 /e01b1ec6 @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=cross_socket %.repeat_no=3 /6a3f0ca6 @iris:batch+builtin
+[ RUN      ] OSULatencyModule %placement=cross_socket %.repeat_no=4 /92b74d72 @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=same_l3 %.repeat_no=0 /b38daa8c @iris:batch+builtin
+[     SKIP ] ( 12/102) OSUBandwidthModule %placement=same_l3 %.repeat_no=0 /b38daa8c @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_l3 %.repeat_no=1 /8fcc2409 @iris:batch+builtin
+[     SKIP ] ( 13/102) OSUBandwidthModule %placement=same_l3 %.repeat_no=1 /8fcc2409 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_l3 %.repeat_no=2 /a29c83f2 @iris:batch+builtin
+[     SKIP ] ( 14/102) OSUBandwidthModule %placement=same_l3 %.repeat_no=2 /a29c83f2 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_l3 %.repeat_no=3 /6fab7a72 @iris:batch+builtin
+[     SKIP ] ( 15/102) OSUBandwidthModule %placement=same_l3 %.repeat_no=3 /6fab7a72 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_l3 %.repeat_no=4 /e6da9125 @iris:batch+builtin
+[     SKIP ] ( 16/102) OSUBandwidthModule %placement=same_l3 %.repeat_no=4 /e6da9125 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_numa %.repeat_no=0 /29a9b8ff @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=same_numa %.repeat_no=1 /dc0f31ab @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=same_numa %.repeat_no=2 /1c23bac7 @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=same_numa %.repeat_no=3 /abd4552a @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=same_numa %.repeat_no=4 /88d0d316 @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=same_socket %.repeat_no=0 /868e2718 @iris:batch+builtin
+[     SKIP ] ( 17/102) OSUBandwidthModule %placement=same_socket %.repeat_no=0 /868e2718 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_socket %.repeat_no=1 /950b0b7d @iris:batch+builtin
+[     SKIP ] ( 18/102) OSUBandwidthModule %placement=same_socket %.repeat_no=1 /950b0b7d @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_socket %.repeat_no=2 /bddd9162 @iris:batch+builtin
+[     SKIP ] ( 19/102) OSUBandwidthModule %placement=same_socket %.repeat_no=2 /bddd9162 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_socket %.repeat_no=3 /695c105d @iris:batch+builtin
+[     SKIP ] ( 20/102) OSUBandwidthModule %placement=same_socket %.repeat_no=3 /695c105d @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=same_socket %.repeat_no=4 /e4d94ba9 @iris:batch+builtin
+[     SKIP ] ( 21/102) OSUBandwidthModule %placement=same_socket %.repeat_no=4 /e4d94ba9 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthModule %placement=cross_socket %.repeat_no=0 /b4ea111d @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=cross_socket %.repeat_no=1 /15d5fd42 @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=cross_socket %.repeat_no=2 /a9711cb1 @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=cross_socket %.repeat_no=3 /a8a97efe @iris:batch+builtin
+[ RUN      ] OSUBandwidthModule %placement=cross_socket %.repeat_no=4 /a4dbcea2 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=0 /9f8780cf @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=1 /1ff3a074 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=2 /6cc0ffe7 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=3 /11bed534 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=4 /536f774e @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=0 /2b6403ca @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=1 /182c3cbd @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=2 /5b3dbd19 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=3 /b777194e @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=4 /d48e2678 @iris:batch+builtin
+[       OK ] ( 22/102) OSUBuildEasyBuild ~iris:batch+builtin /b2f71b5e @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=0 /1d860d82 @iris:batch+builtin
+[     SKIP ] ( 23/102) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=0 /1d860d82 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=1 /5f4ac49a @iris:batch+builtin
+[     SKIP ] ( 24/102) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=1 /5f4ac49a @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=2 /995a4575 @iris:batch+builtin
+[     SKIP ] ( 25/102) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=2 /995a4575 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=3 /c0729838 @iris:batch+builtin
+[     SKIP ] ( 26/102) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=3 /c0729838 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=4 /d1293d4b @iris:batch+builtin
+[     SKIP ] ( 27/102) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=4 /d1293d4b @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=0 /4923063c @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=1 /51aca69a @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=2 /4b58cf7a @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=3 /f9421917 @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=4 /d6151773 @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=0 /921afce5 @iris:batch+builtin
+[     SKIP ] ( 28/102) OSULatencyEasyBuild %placement=same_socket %.repeat_no=0 /921afce5 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=1 /f8ef01f9 @iris:batch+builtin
+[     SKIP ] ( 29/102) OSULatencyEasyBuild %placement=same_socket %.repeat_no=1 /f8ef01f9 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=2 /0e19d8a0 @iris:batch+builtin
+[     SKIP ] ( 30/102) OSULatencyEasyBuild %placement=same_socket %.repeat_no=2 /0e19d8a0 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=3 /65e24a08 @iris:batch+builtin
+[     SKIP ] ( 31/102) OSULatencyEasyBuild %placement=same_socket %.repeat_no=3 /65e24a08 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=4 /46846be1 @iris:batch+builtin
+[     SKIP ] ( 32/102) OSULatencyEasyBuild %placement=same_socket %.repeat_no=4 /46846be1 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=0 /138528c4 @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=1 /f2b035ee @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=2 /3dbdc43b @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=3 /debb0519 @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=4 /444c68fa @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=0 /e4d8f927 @iris:batch+builtin
+[     SKIP ] ( 33/102) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=0 /e4d8f927 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=1 /41d61222 @iris:batch+builtin
+[     SKIP ] ( 34/102) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=1 /41d61222 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=2 /4c8429e0 @iris:batch+builtin
+[     SKIP ] ( 35/102) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=2 /4c8429e0 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=3 /d300ce46 @iris:batch+builtin
+[     SKIP ] ( 36/102) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=3 /d300ce46 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=4 /70318449 @iris:batch+builtin
+[     SKIP ] ( 37/102) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=4 /70318449 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=0 /feb78256 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=1 /f15e6c25 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=2 /45bde533 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=3 /284a28af @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=4 /28e3b34b @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=0 /23b2bbde @iris:batch+builtin
+[     SKIP ] ( 38/102) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=0 /23b2bbde @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=1 /c1469c7c @iris:batch+builtin
+[     SKIP ] ( 39/102) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=1 /c1469c7c @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=2 /cb565a1e @iris:batch+builtin
+[     SKIP ] ( 40/102) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=2 /cb565a1e @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=3 /0efb5924 @iris:batch+builtin
+[     SKIP ] ( 41/102) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=3 /0efb5924 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=4 /d786e0fc @iris:batch+builtin
+[     SKIP ] ( 42/102) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=4 /d786e0fc @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=0 /ad7961fc @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=1 /434ea492 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=2 /7deea555 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=3 /13d56320 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=4 /21dfc06b @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 /d9817d32 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 /a49957a7 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 /f367f3d3 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 /2cff8ef7 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 /0d3a8c48 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 /d1198050 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 /8d87e565 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 /6cabf202 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 /54ea64e2 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 /15342a57 @iris:batch+builtin
+[       OK ] ( 43/102) OSULatencyModule %placement=same_numa %.repeat_no=0 /bb22efc5 @iris:batch+builtin
+P: latency: 1.81 us (r:0, l:None, u:None)
+[       OK ] ( 44/102) OSULatencyModule %placement=same_numa %.repeat_no=1 /343593fd @iris:batch+builtin
+P: latency: 1.81 us (r:0, l:None, u:None)
+[       OK ] ( 45/102) OSULatencyModule %placement=same_numa %.repeat_no=2 /801733f2 @iris:batch+builtin
+P: latency: 1.8 us (r:0, l:None, u:None)
+[       OK ] ( 46/102) OSULatencyModule %placement=same_numa %.repeat_no=3 /afd9712f @iris:batch+builtin
+P: latency: 1.81 us (r:0, l:None, u:None)
+[       OK ] ( 47/102) OSULatencyModule %placement=same_numa %.repeat_no=4 /2dd4bbdc @iris:batch+builtin
+P: latency: 1.8 us (r:0, l:None, u:None)
+[       OK ] ( 48/102) OSULatencyModule %placement=cross_socket %.repeat_no=0 /92d7eb51 @iris:batch+builtin
+P: latency: 3.65 us (r:0, l:None, u:None)
+[       OK ] ( 49/102) OSULatencyModule %placement=cross_socket %.repeat_no=1 /a8b67ed5 @iris:batch+builtin
+P: latency: 3.66 us (r:0, l:None, u:None)
+[       OK ] ( 50/102) OSULatencyModule %placement=cross_socket %.repeat_no=2 /e01b1ec6 @iris:batch+builtin
+P: latency: 3.66 us (r:0, l:None, u:None)
+[       OK ] ( 51/102) OSULatencyModule %placement=cross_socket %.repeat_no=3 /6a3f0ca6 @iris:batch+builtin
+P: latency: 3.63 us (r:0, l:None, u:None)
+[       OK ] ( 52/102) OSULatencyModule %placement=cross_socket %.repeat_no=4 /92b74d72 @iris:batch+builtin
+P: latency: 3.64 us (r:0, l:None, u:None)
+[       OK ] ( 53/102) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=0 /feb78256 @iris:batch+builtin
+P: bandwidth: 16610.91 MB/s (r:0, l:None, u:None)
+[       OK ] ( 54/102) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=1 /f15e6c25 @iris:batch+builtin
+P: bandwidth: 16487.26 MB/s (r:0, l:None, u:None)
+[       OK ] ( 55/102) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=2 /45bde533 @iris:batch+builtin
+P: bandwidth: 16730.51 MB/s (r:0, l:None, u:None)
+[       OK ] ( 56/102) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=3 /284a28af @iris:batch+builtin
+P: bandwidth: 16668.08 MB/s (r:0, l:None, u:None)
+[       OK ] ( 57/102) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=4 /28e3b34b @iris:batch+builtin
+P: bandwidth: 16481.88 MB/s (r:0, l:None, u:None)
+[       OK ] ( 58/102) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=0 /ad7961fc @iris:batch+builtin
+P: bandwidth: 16654.45 MB/s (r:0, l:None, u:None)
+[       OK ] ( 59/102) OSULatencyEasyBuild %placement=same_numa %.repeat_no=0 /4923063c @iris:batch+builtin
+P: latency: 1.86 us (r:0, l:None, u:None)
+[       OK ] ( 60/102) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=1 /434ea492 @iris:batch+builtin
+P: bandwidth: 16588.64 MB/s (r:0, l:None, u:None)
+[       OK ] ( 61/102) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=2 /7deea555 @iris:batch+builtin
+P: bandwidth: 16661.68 MB/s (r:0, l:None, u:None)
+[       OK ] ( 62/102) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=3 /13d56320 @iris:batch+builtin
+P: bandwidth: 16625.81 MB/s (r:0, l:None, u:None)
+[       OK ] ( 63/102) OSULatencyEasyBuild %placement=same_numa %.repeat_no=1 /51aca69a @iris:batch+builtin
+P: latency: 1.81 us (r:0, l:None, u:None)
+[       OK ] ( 64/102) OSULatencyEasyBuild %placement=same_numa %.repeat_no=2 /4b58cf7a @iris:batch+builtin
+P: latency: 1.81 us (r:0, l:None, u:None)
+[       OK ] ( 65/102) OSULatencyEasyBuild %placement=same_numa %.repeat_no=3 /f9421917 @iris:batch+builtin
+P: latency: 1.81 us (r:0, l:None, u:None)
+[       OK ] ( 66/102) OSULatencyEasyBuild %placement=same_numa %.repeat_no=4 /d6151773 @iris:batch+builtin
+P: latency: 1.8 us (r:0, l:None, u:None)
+[       OK ] ( 67/102) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=0 /138528c4 @iris:batch+builtin
+P: latency: 3.7 us (r:0, l:None, u:None)
+[       OK ] ( 68/102) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=4 /21dfc06b @iris:batch+builtin
+P: bandwidth: 16697.12 MB/s (r:0, l:None, u:None)
+[       OK ] ( 69/102) OSUBandwidthModule %placement=same_numa %.repeat_no=0 /29a9b8ff @iris:batch+builtin
+P: bandwidth: 16335.84 MB/s (r:0, l:None, u:None)
+[       OK ] ( 70/102) OSUBandwidthModule %placement=same_numa %.repeat_no=1 /dc0f31ab @iris:batch+builtin
+P: bandwidth: 16639.28 MB/s (r:0, l:None, u:None)
+[       OK ] ( 71/102) OSUBandwidthModule %placement=same_numa %.repeat_no=2 /1c23bac7 @iris:batch+builtin
+P: bandwidth: 16575.27 MB/s (r:0, l:None, u:None)
+[       OK ] ( 72/102) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=1 /f2b035ee @iris:batch+builtin
+P: latency: 3.64 us (r:0, l:None, u:None)
+[       OK ] ( 73/102) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=2 /3dbdc43b @iris:batch+builtin
+P: latency: 3.66 us (r:0, l:None, u:None)
+[       OK ] ( 74/102) OSUBandwidthModule %placement=same_numa %.repeat_no=3 /abd4552a @iris:batch+builtin
+P: bandwidth: 16445.02 MB/s (r:0, l:None, u:None)
+[       OK ] ( 75/102) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=3 /debb0519 @iris:batch+builtin
+P: latency: 3.65 us (r:0, l:None, u:None)
+[       OK ] ( 76/102) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=4 /444c68fa @iris:batch+builtin
+P: latency: 3.64 us (r:0, l:None, u:None)
+[       OK ] ( 77/102) OSUBandwidthModule %placement=same_numa %.repeat_no=4 /88d0d316 @iris:batch+builtin
+P: bandwidth: 16570.44 MB/s (r:0, l:None, u:None)
+[       OK ] ( 78/102) OSUBandwidthModule %placement=cross_socket %.repeat_no=0 /b4ea111d @iris:batch+builtin
+P: bandwidth: 16689.37 MB/s (r:0, l:None, u:None)
+[       OK ] ( 79/102) OSUBandwidthModule %placement=cross_socket %.repeat_no=1 /15d5fd42 @iris:batch+builtin
+P: bandwidth: 16333.61 MB/s (r:0, l:None, u:None)
+[       OK ] ( 80/102) OSUBandwidthModule %placement=cross_socket %.repeat_no=2 /a9711cb1 @iris:batch+builtin
+P: bandwidth: 16647.95 MB/s (r:0, l:None, u:None)
+[       OK ] ( 81/102) OSUBandwidthModule %placement=cross_socket %.repeat_no=3 /a8a97efe @iris:batch+builtin
+P: bandwidth: 16638.96 MB/s (r:0, l:None, u:None)
+[       OK ] ( 82/102) OSUBandwidthModule %placement=cross_socket %.repeat_no=4 /a4dbcea2 @iris:batch+builtin
+P: bandwidth: 18981.24 MB/s (r:0, l:None, u:None)
+[       OK ] ( 83/102) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 /d9817d32 @iris:batch+builtin
+P: latency: 3.89 us (r:0, l:None, u:None)
+[       OK ] ( 84/102) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 /a49957a7 @iris:batch+builtin
+P: latency: 3.87 us (r:0, l:None, u:None)
+[       OK ] ( 85/102) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 /f367f3d3 @iris:batch+builtin
+P: latency: 3.88 us (r:0, l:None, u:None)
+[       OK ] ( 86/102) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 /2cff8ef7 @iris:batch+builtin
+P: latency: 3.89 us (r:0, l:None, u:None)
+[       OK ] ( 87/102) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 /0d3a8c48 @iris:batch+builtin
+P: latency: 3.87 us (r:0, l:None, u:None)
+[       OK ] ( 88/102) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=0 /9f8780cf @iris:batch+builtin
+P: latency: 3.88 us (r:0, l:None, u:None)
+[       OK ] ( 89/102) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=1 /1ff3a074 @iris:batch+builtin
+P: latency: 3.9 us (r:0, l:None, u:None)
+[       OK ] ( 90/102) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=2 /6cc0ffe7 @iris:batch+builtin
+P: latency: 3.88 us (r:0, l:None, u:None)
+[       OK ] ( 91/102) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=3 /11bed534 @iris:batch+builtin
+P: latency: 3.89 us (r:0, l:None, u:None)
+[       OK ] ( 92/102) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=4 /536f774e @iris:batch+builtin
+P: latency: 3.89 us (r:0, l:None, u:None)
+[       OK ] ( 93/102) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 /d1198050 @iris:batch+builtin
+P: bandwidth: 12120.08 MB/s (r:0, l:None, u:None)
+[       OK ] ( 94/102) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 /8d87e565 @iris:batch+builtin
+P: bandwidth: 12119.23 MB/s (r:0, l:None, u:None)
+[       OK ] ( 95/102) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 /6cabf202 @iris:batch+builtin
+P: bandwidth: 12124.09 MB/s (r:0, l:None, u:None)
+[       OK ] ( 96/102) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 /54ea64e2 @iris:batch+builtin
+P: bandwidth: 12119.88 MB/s (r:0, l:None, u:None)
+[       OK ] ( 97/102) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 /15342a57 @iris:batch+builtin
+P: bandwidth: 12119.82 MB/s (r:0, l:None, u:None)
+[       OK ] ( 98/102) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=0 /2b6403ca @iris:batch+builtin
+P: bandwidth: 12125.75 MB/s (r:0, l:None, u:None)
+[       OK ] ( 99/102) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=1 /182c3cbd @iris:batch+builtin
+P: bandwidth: 12116.71 MB/s (r:0, l:None, u:None)
+[       OK ] (100/102) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=2 /5b3dbd19 @iris:batch+builtin
+P: bandwidth: 12123.85 MB/s (r:0, l:None, u:None)
+[       OK ] (101/102) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=3 /b777194e @iris:batch+builtin
+P: bandwidth: 12121.98 MB/s (r:0, l:None, u:None)
+[       OK ] (102/102) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=4 /d48e2678 @iris:batch+builtin
+P: bandwidth: 12057.81 MB/s (r:0, l:None, u:None)
+[----------] all spawned checks have finished
+
+[  PASSED  ] Ran 62/102 test case(s) from 102 check(s) (0 failure(s), 40 skipped, 0 aborted)
+[==========] Finished on Sat Dec  5 23:30:24 2026+0100
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                                 │ sysenv             │ job_nodelist   │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OSULatencyEasyBuild %placement=same_numa             │ iris:batch+builtin │ iris-069       │ latency   │ us      │    1.86 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=same_numa             │ iris:batch+builtin │ iris-067       │ latency   │ us      │    1.81 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=same_numa             │ iris:batch+builtin │ iris-067       │ latency   │ us      │    1.81 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=same_numa             │ iris:batch+builtin │ iris-067       │ latency   │ us      │    1.81 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=same_numa             │ iris:batch+builtin │ iris-067       │ latency   │ us      │     1.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=cross_socket          │ iris:batch+builtin │ iris-069       │ latency   │ us      │     3.7 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=cross_socket          │ iris:batch+builtin │ iris-067       │ latency   │ us      │    3.64 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=cross_socket          │ iris:batch+builtin │ iris-067       │ latency   │ us      │    3.66 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=cross_socket          │ iris:batch+builtin │ iris-067       │ latency   │ us      │    3.65 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyEasyBuild %placement=cross_socket          │ iris:batch+builtin │ iris-069       │ latency   │ us      │    3.64 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=same_numa                │ iris:batch+builtin │ iris-069       │ latency   │ us      │    1.81 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=same_numa                │ iris:batch+builtin │ iris-069       │ latency   │ us      │    1.81 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=same_numa                │ iris:batch+builtin │ iris-067       │ latency   │ us      │     1.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=same_numa                │ iris:batch+builtin │ iris-069       │ latency   │ us      │    1.81 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=same_numa                │ iris:batch+builtin │ iris-067       │ latency   │ us      │     1.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=cross_socket             │ iris:batch+builtin │ iris-069       │ latency   │ us      │    3.65 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=cross_socket             │ iris:batch+builtin │ iris-067       │ latency   │ us      │    3.66 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=cross_socket             │ iris:batch+builtin │ iris-069       │ latency   │ us      │    3.66 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=cross_socket             │ iris:batch+builtin │ iris-067       │ latency   │ us      │    3.63 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyModule %placement=cross_socket             │ iris:batch+builtin │ iris-069       │ latency   │ us      │    3.64 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=same_numa           │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16610.9 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=same_numa           │ iris:batch+builtin │ iris-069       │ bandwidth │ MB/s    │ 16487.3 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=same_numa           │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16730.5 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=same_numa           │ iris:batch+builtin │ iris-069       │ bandwidth │ MB/s    │ 16668.1 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=same_numa           │ iris:batch+builtin │ iris-069       │ bandwidth │ MB/s    │ 16481.9 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=cross_socket        │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16654.5 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=cross_socket        │ iris:batch+builtin │ iris-069       │ bandwidth │ MB/s    │ 16588.6 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=cross_socket        │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16661.7 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=cross_socket        │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16625.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthEasyBuild %placement=cross_socket        │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16697.1 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=same_numa              │ iris:batch+builtin │ iris-069       │ bandwidth │ MB/s    │ 16335.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=same_numa              │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16639.3 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=same_numa              │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16575.3 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=same_numa              │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │   16445 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=same_numa              │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16570.4 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=cross_socket           │ iris:batch+builtin │ iris-069       │ bandwidth │ MB/s    │ 16689.4 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=cross_socket           │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │ 16333.6 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=cross_socket           │ iris:batch+builtin │ iris-069       │ bandwidth │ MB/s    │   16648 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=cross_socket           │ iris:batch+builtin │ iris-067       │ bandwidth │ MB/s    │   16639 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthModule %placement=cross_socket           │ iris:batch+builtin │ iris-145       │ bandwidth │ MB/s    │ 18981.2 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeEasyBuild %placement=cross_node   │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.89 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeEasyBuild %placement=cross_node   │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.87 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeEasyBuild %placement=cross_node   │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.88 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeEasyBuild %placement=cross_node   │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.89 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeEasyBuild %placement=cross_node   │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.87 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeModule %placement=cross_node      │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.88 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeModule %placement=cross_node      │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │     3.9 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeModule %placement=cross_node      │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.88 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeModule %placement=cross_node      │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.89 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeModule %placement=cross_node      │ iris:batch+builtin │ iris-[067,069] │ latency   │ us      │    3.89 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeEasyBuild %placement=cross_node │ iris:batch+builtin │ iris-[067,069] │ bandwidth │ MB/s    │ 12120.1 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeEasyBuild %placement=cross_node │ iris:batch+builtin │ iris-[067,069] │ bandwidth │ MB/s    │ 12119.2 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeEasyBuild %placement=cross_node │ iris:batch+builtin │ iris-[067,069] │ bandwidth │ MB/s    │ 12124.1 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeEasyBuild %placement=cross_node │ iris:batch+builtin │ iris-[067,069] │ bandwidth │ MB/s    │ 12119.9 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeEasyBuild %placement=cross_node │ iris:batch+builtin │ iris-[139,145] │ bandwidth │ MB/s    │ 12119.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeModule %placement=cross_node    │ iris:batch+builtin │ iris-[067,069] │ bandwidth │ MB/s    │ 12125.8 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeModule %placement=cross_node    │ iris:batch+builtin │ iris-[139,145] │ bandwidth │ MB/s    │ 12116.7 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeModule %placement=cross_node    │ iris:batch+builtin │ iris-[067,069] │ bandwidth │ MB/s    │ 12123.9 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeModule %placement=cross_node    │ iris:batch+builtin │ iris-[139,145] │ bandwidth │ MB/s    │   12122 │ pass      │
+├──────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeModule %placement=cross_node    │ iris:batch+builtin │ iris-[067,069] │ bandwidth │ MB/s    │ 12057.8 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>
