@@ -70,7 +70,7 @@ def _as_module_dict(m):
 # ---------------------------------------------------------------------------
 # Aion, measured 2026-12-01: mean of 5 repeats per source/placement.
 # Values: (latency_us, bandwidth_MBps).
-# 'same_numa' (cores 0,4) not measured yet: no check until it is added.
+
 _AION = {
     'generic': {
         'same_l3':      (0.58, 14408),
@@ -95,12 +95,26 @@ _AION = {
     },
 }
 
-# TODO: Iris references once its placements are verified.
+# Iris, measured 2026-12-05: mean of 5 repeats per source/placement.
+# Values: (latency_us, bandwidth_MBps).
+# Note: 'same_l3' and 'same_socket' are skipped on Iris (1 NUMA node per socket).
 _IRIS = {
-    'generic': {},
-    'easybuild': {},
-    'module': {},
-} 
+    'generic': {
+        'same_numa':    (1.84, 16594),  
+        'cross_socket': (3.76, 16425),
+        'cross_node':   (4.13, 11994),
+    },
+    'easybuild': {
+        'same_numa':    (1.82, 16596),
+        'cross_socket': (3.66, 16646),
+        'cross_node':   (3.88, 12121),
+    },
+    'module': {
+        'same_numa':    (1.81, 16513),
+        'cross_socket': (3.65, 17058),
+        'cross_node':   (3.89, 12109),
+    },
+}
 
 REFERENCES = {}
 for _sys_part, _data in [('aion:batch', _AION), ('iris:batch', _IRIS)]:
