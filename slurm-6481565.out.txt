@@ -1,0 +1,2162 @@
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C settings.py --system=iris -c osu_run.py --exec-policy=async --repeat=5 -r --performance-report'
+  launched by:       gpirani@iris-110
+  working directory: '/mnt/aiongpfs/users/gpirani/HPCSEP1'
+  settings files:    '<builtin>', 'settings.py'
+  selected system:   'iris'
+  check search path: '/mnt/aiongpfs/users/gpirani/HPCSEP1/osu_run.py'
+  stage directory:   '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage'
+  output directory:  '/mnt/aiongpfs/users/gpirani/HPCSEP1/output'
+  log files:         
+  results database:  [off] '/home/users/gpirani/.reframe/reports/results.db'
+
+[==========] Running 153 check(s)
+[==========] Started on Sat Dec  5 13:21:08 2026+0100
+
+[----------] start processing checks
+[ RUN      ] OSUBuildGeneric ~iris:batch+builtin /7a6fa938 @iris:batch+builtin
+[ RUN      ] OSUBuildEasyBuild ~iris:batch+builtin /b2f71b5e @iris:batch+builtin
+[ RUN      ] OSUExistingModule ~iris:batch+builtin /227a678a @iris:batch+builtin
+[       OK ] (  1/153) OSUBuildGeneric ~iris:batch+builtin /7a6fa938 @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=same_l3 %.repeat_no=0 /8cb0e985 @iris:batch+builtin
+[     SKIP ] (  2/153) OSULatencyGeneric %placement=same_l3 %.repeat_no=0 /8cb0e985 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_l3 %.repeat_no=1 /44f941a9 @iris:batch+builtin
+[     SKIP ] (  3/153) OSULatencyGeneric %placement=same_l3 %.repeat_no=1 /44f941a9 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_l3 %.repeat_no=2 /987ac142 @iris:batch+builtin
+[     SKIP ] (  4/153) OSULatencyGeneric %placement=same_l3 %.repeat_no=2 /987ac142 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_l3 %.repeat_no=3 /3dfbcd10 @iris:batch+builtin
+[     SKIP ] (  5/153) OSULatencyGeneric %placement=same_l3 %.repeat_no=3 /3dfbcd10 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_l3 %.repeat_no=4 /0b187eef @iris:batch+builtin
+[     SKIP ] (  6/153) OSULatencyGeneric %placement=same_l3 %.repeat_no=4 /0b187eef @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_numa %.repeat_no=0 /879fa20e @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=same_numa %.repeat_no=1 /bc36a4f5 @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=same_numa %.repeat_no=2 /26361226 @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=same_numa %.repeat_no=3 /360d6e97 @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=same_numa %.repeat_no=4 /019e7d25 @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=same_socket %.repeat_no=0 /0bb7beb6 @iris:batch+builtin
+[     SKIP ] (  7/153) OSULatencyGeneric %placement=same_socket %.repeat_no=0 /0bb7beb6 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_socket %.repeat_no=1 /1bd0ec40 @iris:batch+builtin
+[     SKIP ] (  8/153) OSULatencyGeneric %placement=same_socket %.repeat_no=1 /1bd0ec40 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_socket %.repeat_no=2 /12d555af @iris:batch+builtin
+[     SKIP ] (  9/153) OSULatencyGeneric %placement=same_socket %.repeat_no=2 /12d555af @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_socket %.repeat_no=3 /d7ceeee8 @iris:batch+builtin
+[     SKIP ] ( 10/153) OSULatencyGeneric %placement=same_socket %.repeat_no=3 /d7ceeee8 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=same_socket %.repeat_no=4 /2465972c @iris:batch+builtin
+[     SKIP ] ( 11/153) OSULatencyGeneric %placement=same_socket %.repeat_no=4 /2465972c @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyGeneric %placement=cross_socket %.repeat_no=0 /ada93f5f @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=cross_socket %.repeat_no=1 /622d87b4 @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=cross_socket %.repeat_no=2 /5d0410bc @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=cross_socket %.repeat_no=3 /98e5236d @iris:batch+builtin
+[ RUN      ] OSULatencyGeneric %placement=cross_socket %.repeat_no=4 /384384d9 @iris:batch+builtin
+[     FAIL ] ( 12/153) OSUExistingModule ~iris:batch+builtin /227a678a @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUExistingModule_227a678a'
+[     FAIL ] ( 13/153) OSULatencyModule %placement=same_l3 %.repeat_no=0 /b59ee0ac @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 14/153) OSULatencyModule %placement=same_l3 %.repeat_no=1 /22de42b6 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 15/153) OSULatencyModule %placement=same_l3 %.repeat_no=2 /fbb6214a @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 16/153) OSULatencyModule %placement=same_l3 %.repeat_no=3 /661e42d9 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 17/153) OSULatencyModule %placement=same_l3 %.repeat_no=4 /7225ad50 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 18/153) OSULatencyModule %placement=same_numa %.repeat_no=0 /bb22efc5 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 19/153) OSULatencyModule %placement=same_numa %.repeat_no=1 /343593fd @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 20/153) OSULatencyModule %placement=same_numa %.repeat_no=2 /801733f2 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 21/153) OSULatencyModule %placement=same_numa %.repeat_no=3 /afd9712f @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 22/153) OSULatencyModule %placement=same_numa %.repeat_no=4 /2dd4bbdc @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 23/153) OSULatencyModule %placement=same_socket %.repeat_no=0 /0d686145 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 24/153) OSULatencyModule %placement=same_socket %.repeat_no=1 /d0b1cb7c @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 25/153) OSULatencyModule %placement=same_socket %.repeat_no=2 /16635e33 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 26/153) OSULatencyModule %placement=same_socket %.repeat_no=3 /4698bfd8 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 27/153) OSULatencyModule %placement=same_socket %.repeat_no=4 /3b2ca0e9 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 28/153) OSULatencyModule %placement=cross_socket %.repeat_no=0 /92d7eb51 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 29/153) OSULatencyModule %placement=cross_socket %.repeat_no=1 /a8b67ed5 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 30/153) OSULatencyModule %placement=cross_socket %.repeat_no=2 /e01b1ec6 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 31/153) OSULatencyModule %placement=cross_socket %.repeat_no=3 /6a3f0ca6 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 32/153) OSULatencyModule %placement=cross_socket %.repeat_no=4 /92b74d72 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[ RUN      ] OSUBandwidthGeneric %placement=same_l3 %.repeat_no=0 /5c3eff74 @iris:batch+builtin
+[     SKIP ] ( 33/153) OSUBandwidthGeneric %placement=same_l3 %.repeat_no=0 /5c3eff74 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_l3 %.repeat_no=1 /21f11c17 @iris:batch+builtin
+[     SKIP ] ( 34/153) OSUBandwidthGeneric %placement=same_l3 %.repeat_no=1 /21f11c17 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_l3 %.repeat_no=2 /f2e008ef @iris:batch+builtin
+[     SKIP ] ( 35/153) OSUBandwidthGeneric %placement=same_l3 %.repeat_no=2 /f2e008ef @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_l3 %.repeat_no=3 /744674b2 @iris:batch+builtin
+[     SKIP ] ( 36/153) OSUBandwidthGeneric %placement=same_l3 %.repeat_no=3 /744674b2 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_l3 %.repeat_no=4 /7a0b71ac @iris:batch+builtin
+[     SKIP ] ( 37/153) OSUBandwidthGeneric %placement=same_l3 %.repeat_no=4 /7a0b71ac @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_numa %.repeat_no=0 /3c941484 @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=same_numa %.repeat_no=1 /43cee655 @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=same_numa %.repeat_no=2 /d2f79e19 @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=same_numa %.repeat_no=3 /ff7f2b8c @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=same_numa %.repeat_no=4 /54c4c519 @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=same_socket %.repeat_no=0 /9ed84ed7 @iris:batch+builtin
+[     SKIP ] ( 38/153) OSUBandwidthGeneric %placement=same_socket %.repeat_no=0 /9ed84ed7 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_socket %.repeat_no=1 /9b41ea47 @iris:batch+builtin
+[     SKIP ] ( 39/153) OSUBandwidthGeneric %placement=same_socket %.repeat_no=1 /9b41ea47 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_socket %.repeat_no=2 /7ee7191f @iris:batch+builtin
+[     SKIP ] ( 40/153) OSUBandwidthGeneric %placement=same_socket %.repeat_no=2 /7ee7191f @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_socket %.repeat_no=3 /4a0c4db6 @iris:batch+builtin
+[     SKIP ] ( 41/153) OSUBandwidthGeneric %placement=same_socket %.repeat_no=3 /4a0c4db6 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=same_socket %.repeat_no=4 /81dc4c51 @iris:batch+builtin
+[     SKIP ] ( 42/153) OSUBandwidthGeneric %placement=same_socket %.repeat_no=4 /81dc4c51 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthGeneric %placement=cross_socket %.repeat_no=0 /6c5da2f3 @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=cross_socket %.repeat_no=1 /c104926d @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=cross_socket %.repeat_no=2 /27e7c693 @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=cross_socket %.repeat_no=3 /26191ef3 @iris:batch+builtin
+[ RUN      ] OSUBandwidthGeneric %placement=cross_socket %.repeat_no=4 /27bfb4e6 @iris:batch+builtin
+[     FAIL ] ( 43/153) OSUBandwidthModule %placement=same_l3 %.repeat_no=0 /b38daa8c @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 44/153) OSUBandwidthModule %placement=same_l3 %.repeat_no=1 /8fcc2409 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 45/153) OSUBandwidthModule %placement=same_l3 %.repeat_no=2 /a29c83f2 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 46/153) OSUBandwidthModule %placement=same_l3 %.repeat_no=3 /6fab7a72 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 47/153) OSUBandwidthModule %placement=same_l3 %.repeat_no=4 /e6da9125 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 48/153) OSUBandwidthModule %placement=same_numa %.repeat_no=0 /29a9b8ff @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 49/153) OSUBandwidthModule %placement=same_numa %.repeat_no=1 /dc0f31ab @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 50/153) OSUBandwidthModule %placement=same_numa %.repeat_no=2 /1c23bac7 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 51/153) OSUBandwidthModule %placement=same_numa %.repeat_no=3 /abd4552a @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 52/153) OSUBandwidthModule %placement=same_numa %.repeat_no=4 /88d0d316 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 53/153) OSUBandwidthModule %placement=same_socket %.repeat_no=0 /868e2718 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 54/153) OSUBandwidthModule %placement=same_socket %.repeat_no=1 /950b0b7d @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 55/153) OSUBandwidthModule %placement=same_socket %.repeat_no=2 /bddd9162 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 56/153) OSUBandwidthModule %placement=same_socket %.repeat_no=3 /695c105d @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 57/153) OSUBandwidthModule %placement=same_socket %.repeat_no=4 /e4d94ba9 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 58/153) OSUBandwidthModule %placement=cross_socket %.repeat_no=0 /b4ea111d @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 59/153) OSUBandwidthModule %placement=cross_socket %.repeat_no=1 /15d5fd42 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 60/153) OSUBandwidthModule %placement=cross_socket %.repeat_no=2 /a9711cb1 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 61/153) OSUBandwidthModule %placement=cross_socket %.repeat_no=3 /a8a97efe @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 62/153) OSUBandwidthModule %placement=cross_socket %.repeat_no=4 /a4dbcea2 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[ RUN      ] OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=0 /df8e9cc2 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=1 /5249726d @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=2 /435be333 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=3 /8b0caaac @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=4 /346d7a6b @iris:batch+builtin
+[     FAIL ] ( 63/153) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=0 /9f8780cf @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 64/153) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=1 /1ff3a074 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 65/153) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=2 /6cc0ffe7 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 66/153) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=3 /11bed534 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 67/153) OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=4 /536f774e @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[ RUN      ] OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=0 /142f93d2 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=1 /ebd2247c @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=2 /72994a0d @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=3 /7fb6f91c @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=4 /3cc76d0d @iris:batch+builtin
+[     FAIL ] ( 68/153) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=0 /2b6403ca @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 69/153) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=1 /182c3cbd @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 70/153) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=2 /5b3dbd19 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 71/153) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=3 /b777194e @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[     FAIL ] ( 72/153) OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=4 /d48e2678 @iris:batch+builtin
+==> test failed during 'startup': test staged in None
+[       OK ] ( 73/153) OSUBuildEasyBuild ~iris:batch+builtin /b2f71b5e @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=0 /1d860d82 @iris:batch+builtin
+[     SKIP ] ( 74/153) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=0 /1d860d82 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=1 /5f4ac49a @iris:batch+builtin
+[     SKIP ] ( 75/153) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=1 /5f4ac49a @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=2 /995a4575 @iris:batch+builtin
+[     SKIP ] ( 76/153) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=2 /995a4575 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=3 /c0729838 @iris:batch+builtin
+[     SKIP ] ( 77/153) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=3 /c0729838 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_l3 %.repeat_no=4 /d1293d4b @iris:batch+builtin
+[     SKIP ] ( 78/153) OSULatencyEasyBuild %placement=same_l3 %.repeat_no=4 /d1293d4b @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=0 /4923063c @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=1 /51aca69a @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=2 /4b58cf7a @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=3 /f9421917 @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_numa %.repeat_no=4 /d6151773 @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=0 /921afce5 @iris:batch+builtin
+[     SKIP ] ( 79/153) OSULatencyEasyBuild %placement=same_socket %.repeat_no=0 /921afce5 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=1 /f8ef01f9 @iris:batch+builtin
+[     SKIP ] ( 80/153) OSULatencyEasyBuild %placement=same_socket %.repeat_no=1 /f8ef01f9 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=2 /0e19d8a0 @iris:batch+builtin
+[     SKIP ] ( 81/153) OSULatencyEasyBuild %placement=same_socket %.repeat_no=2 /0e19d8a0 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=3 /65e24a08 @iris:batch+builtin
+[     SKIP ] ( 82/153) OSULatencyEasyBuild %placement=same_socket %.repeat_no=3 /65e24a08 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=same_socket %.repeat_no=4 /46846be1 @iris:batch+builtin
+[     SKIP ] ( 83/153) OSULatencyEasyBuild %placement=same_socket %.repeat_no=4 /46846be1 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=0 /138528c4 @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=1 /f2b035ee @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=2 /3dbdc43b @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=3 /debb0519 @iris:batch+builtin
+[ RUN      ] OSULatencyEasyBuild %placement=cross_socket %.repeat_no=4 /444c68fa @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=0 /e4d8f927 @iris:batch+builtin
+[     SKIP ] ( 84/153) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=0 /e4d8f927 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=1 /41d61222 @iris:batch+builtin
+[     SKIP ] ( 85/153) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=1 /41d61222 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=2 /4c8429e0 @iris:batch+builtin
+[     SKIP ] ( 86/153) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=2 /4c8429e0 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=3 /d300ce46 @iris:batch+builtin
+[     SKIP ] ( 87/153) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=3 /d300ce46 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=4 /70318449 @iris:batch+builtin
+[     SKIP ] ( 88/153) OSUBandwidthEasyBuild %placement=same_l3 %.repeat_no=4 /70318449 @iris:batch+builtin [placement 'same_l3' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=0 /feb78256 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=1 /f15e6c25 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=2 /45bde533 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=3 /284a28af @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=4 /28e3b34b @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=0 /23b2bbde @iris:batch+builtin
+[     SKIP ] ( 89/153) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=0 /23b2bbde @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=1 /c1469c7c @iris:batch+builtin
+[     SKIP ] ( 90/153) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=1 /c1469c7c @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=2 /cb565a1e @iris:batch+builtin
+[     SKIP ] ( 91/153) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=2 /cb565a1e @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=3 /0efb5924 @iris:batch+builtin
+[     SKIP ] ( 92/153) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=3 /0efb5924 @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=4 /d786e0fc @iris:batch+builtin
+[     SKIP ] ( 93/153) OSUBandwidthEasyBuild %placement=same_socket %.repeat_no=4 /d786e0fc @iris:batch+builtin [placement 'same_socket' not defined on iris]
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=0 /ad7961fc @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=1 /434ea492 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=2 /7deea555 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=3 /13d56320 @iris:batch+builtin
+[ RUN      ] OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=4 /21dfc06b @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 /d9817d32 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 /a49957a7 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 /f367f3d3 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 /2cff8ef7 @iris:batch+builtin
+[ RUN      ] OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 /0d3a8c48 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 /d1198050 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 /8d87e565 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 /6cabf202 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 /54ea64e2 @iris:batch+builtin
+[ RUN      ] OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 /15342a57 @iris:batch+builtin
+[       OK ] ( 94/153) OSULatencyGeneric %placement=same_numa %.repeat_no=0 /879fa20e @iris:batch+builtin
+P: latency: 1.81 us (r:0, l:None, u:None)
+[       OK ] ( 95/153) OSULatencyGeneric %placement=same_numa %.repeat_no=1 /bc36a4f5 @iris:batch+builtin
+P: latency: 4.8 us (r:0, l:None, u:None)
+[       OK ] ( 96/153) OSULatencyGeneric %placement=same_numa %.repeat_no=2 /26361226 @iris:batch+builtin
+P: latency: 1.91 us (r:0, l:None, u:None)
+[       OK ] ( 97/153) OSULatencyGeneric %placement=same_numa %.repeat_no=3 /360d6e97 @iris:batch+builtin
+P: latency: 1.8 us (r:0, l:None, u:None)
+[       OK ] ( 98/153) OSULatencyGeneric %placement=same_numa %.repeat_no=4 /019e7d25 @iris:batch+builtin
+P: latency: 4.71 us (r:0, l:None, u:None)
+[       OK ] ( 99/153) OSULatencyGeneric %placement=cross_socket %.repeat_no=0 /ada93f5f @iris:batch+builtin
+P: latency: 3.82 us (r:0, l:None, u:None)
+[       OK ] (100/153) OSULatencyGeneric %placement=cross_socket %.repeat_no=1 /622d87b4 @iris:batch+builtin
+P: latency: 3.83 us (r:0, l:None, u:None)
+[       OK ] (101/153) OSULatencyGeneric %placement=cross_socket %.repeat_no=2 /5d0410bc @iris:batch+builtin
+P: latency: 3.71 us (r:0, l:None, u:None)
+[       OK ] (102/153) OSULatencyGeneric %placement=cross_socket %.repeat_no=3 /98e5236d @iris:batch+builtin
+P: latency: 3.8 us (r:0, l:None, u:None)
+[       OK ] (103/153) OSULatencyGeneric %placement=cross_socket %.repeat_no=4 /384384d9 @iris:batch+builtin
+P: latency: 3.63 us (r:0, l:None, u:None)
+[     FAIL ] (104/153) OSULatencyEasyBuild %placement=same_numa %.repeat_no=0 /4923063c @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_4923063c'
+[     FAIL ] (105/153) OSULatencyEasyBuild %placement=same_numa %.repeat_no=1 /51aca69a @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_51aca69a'
+[     FAIL ] (106/153) OSULatencyEasyBuild %placement=same_numa %.repeat_no=2 /4b58cf7a @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_4b58cf7a'
+[     FAIL ] (107/153) OSULatencyEasyBuild %placement=same_numa %.repeat_no=3 /f9421917 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_f9421917'
+[     FAIL ] (108/153) OSULatencyEasyBuild %placement=same_numa %.repeat_no=4 /d6151773 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_d6151773'
+[     FAIL ] (109/153) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=0 /138528c4 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_138528c4'
+[     FAIL ] (110/153) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=1 /f2b035ee @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_f2b035ee'
+[     FAIL ] (111/153) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=2 /3dbdc43b @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_3dbdc43b'
+[     FAIL ] (112/153) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=3 /debb0519 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_debb0519'
+[     FAIL ] (113/153) OSULatencyEasyBuild %placement=cross_socket %.repeat_no=4 /444c68fa @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_444c68fa'
+[       OK ] (114/153) OSUBandwidthGeneric %placement=same_numa %.repeat_no=0 /3c941484 @iris:batch+builtin
+P: bandwidth: 16677.17 MB/s (r:0, l:None, u:None)
+[       OK ] (115/153) OSUBandwidthGeneric %placement=same_numa %.repeat_no=1 /43cee655 @iris:batch+builtin
+P: bandwidth: 16631.77 MB/s (r:0, l:None, u:None)
+[       OK ] (116/153) OSUBandwidthGeneric %placement=same_numa %.repeat_no=2 /d2f79e19 @iris:batch+builtin
+P: bandwidth: 16619.84 MB/s (r:0, l:None, u:None)
+[       OK ] (117/153) OSUBandwidthGeneric %placement=same_numa %.repeat_no=3 /ff7f2b8c @iris:batch+builtin
+P: bandwidth: 16627.39 MB/s (r:0, l:None, u:None)
+[       OK ] (118/153) OSUBandwidthGeneric %placement=same_numa %.repeat_no=4 /54c4c519 @iris:batch+builtin
+P: bandwidth: 16413.1 MB/s (r:0, l:None, u:None)
+[       OK ] (119/153) OSUBandwidthGeneric %placement=cross_socket %.repeat_no=0 /6c5da2f3 @iris:batch+builtin
+P: bandwidth: 16580.57 MB/s (r:0, l:None, u:None)
+[       OK ] (120/153) OSUBandwidthGeneric %placement=cross_socket %.repeat_no=1 /c104926d @iris:batch+builtin
+P: bandwidth: 16711.74 MB/s (r:0, l:None, u:None)
+[       OK ] (121/153) OSUBandwidthGeneric %placement=cross_socket %.repeat_no=2 /27e7c693 @iris:batch+builtin
+P: bandwidth: 15467.36 MB/s (r:0, l:None, u:None)
+[       OK ] (122/153) OSUBandwidthGeneric %placement=cross_socket %.repeat_no=3 /26191ef3 @iris:batch+builtin
+P: bandwidth: 16701.55 MB/s (r:0, l:None, u:None)
+[       OK ] (123/153) OSUBandwidthGeneric %placement=cross_socket %.repeat_no=4 /27bfb4e6 @iris:batch+builtin
+P: bandwidth: 16663.95 MB/s (r:0, l:None, u:None)
+[     FAIL ] (124/153) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=0 /feb78256 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_feb78256'
+[     FAIL ] (125/153) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=1 /f15e6c25 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_f15e6c25'
+[     FAIL ] (126/153) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=2 /45bde533 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_45bde533'
+[     FAIL ] (127/153) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=3 /284a28af @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_284a28af'
+[     FAIL ] (128/153) OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=4 /28e3b34b @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_28e3b34b'
+[     FAIL ] (129/153) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=0 /ad7961fc @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_ad7961fc'
+[     FAIL ] (130/153) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=1 /434ea492 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_434ea492'
+[     FAIL ] (131/153) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=2 /7deea555 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_7deea555'
+[     FAIL ] (132/153) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=3 /13d56320 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_13d56320'
+[     FAIL ] (133/153) OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=4 /21dfc06b @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_21dfc06b'
+[       OK ] (134/153) OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=0 /df8e9cc2 @iris:batch+builtin
+P: latency: 4.12 us (r:0, l:None, u:None)
+[       OK ] (135/153) OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=1 /5249726d @iris:batch+builtin
+P: latency: 4.13 us (r:0, l:None, u:None)
+[       OK ] (136/153) OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=2 /435be333 @iris:batch+builtin
+P: latency: 4.12 us (r:0, l:None, u:None)
+[       OK ] (137/153) OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=3 /8b0caaac @iris:batch+builtin
+P: latency: 4.14 us (r:0, l:None, u:None)
+[       OK ] (138/153) OSULatencyCrossNodeGeneric %placement=cross_node %.repeat_no=4 /346d7a6b @iris:batch+builtin
+P: latency: 4.12 us (r:0, l:None, u:None)
+[     FAIL ] (139/153) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 /d9817d32 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_d9817d32'
+[     FAIL ] (140/153) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 /a49957a7 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_a49957a7'
+[     FAIL ] (141/153) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 /f367f3d3 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_f367f3d3'
+[     FAIL ] (142/153) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 /2cff8ef7 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_2cff8ef7'
+[     FAIL ] (143/153) OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 /0d3a8c48 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_0d3a8c48'
+[       OK ] (144/153) OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=0 /142f93d2 @iris:batch+builtin
+P: bandwidth: 11928.97 MB/s (r:0, l:None, u:None)
+[       OK ] (145/153) OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=1 /ebd2247c @iris:batch+builtin
+P: bandwidth: 11943.33 MB/s (r:0, l:None, u:None)
+[       OK ] (146/153) OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=2 /72994a0d @iris:batch+builtin
+P: bandwidth: 12044.29 MB/s (r:0, l:None, u:None)
+[       OK ] (147/153) OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=3 /7fb6f91c @iris:batch+builtin
+P: bandwidth: 12010.48 MB/s (r:0, l:None, u:None)
+[       OK ] (148/153) OSUBandwidthCrossNodeGeneric %placement=cross_node %.repeat_no=4 /3cc76d0d @iris:batch+builtin
+P: bandwidth: 12044.68 MB/s (r:0, l:None, u:None)
+[     FAIL ] (149/153) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 /d1198050 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_d1198050'
+[     FAIL ] (150/153) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 /8d87e565 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_8d87e565'
+[     FAIL ] (151/153) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 /6cabf202 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_6cabf202'
+[     FAIL ] (152/153) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 /54ea64e2 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_54ea64e2'
+[     FAIL ] (153/153) OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 /15342a57 @iris:batch+builtin
+==> test failed during 'sanity': test staged in '/mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_15342a57'
+[----------] all spawned checks have finished
+
+[  FAILED  ] Ran 113/153 test case(s) from 153 check(s) (81 failure(s), 40 skipped, 0 aborted)
+[==========] Finished on Sat Dec  5 18:19:02 2026+0100
+============================= SUMMARY OF FAILURES ==============================
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=same_numa %.repeat_no=0 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_4923063c
+  * Node list: iris-059
+  * Job type: batch job (id=6481897)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /4923063c -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1021442) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=same_numa %.repeat_no=1 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_51aca69a
+  * Node list: iris-059
+  * Job type: batch job (id=6481898)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /51aca69a -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1021591) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=same_numa %.repeat_no=2 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_4b58cf7a
+  * Node list: iris-059
+  * Job type: batch job (id=6481899)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /4b58cf7a -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1021738) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=same_numa %.repeat_no=3 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_f9421917
+  * Node list: iris-059
+  * Job type: batch job (id=6481920)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /f9421917 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1021887) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=same_numa %.repeat_no=4 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_d6151773
+  * Node list: iris-059
+  * Job type: batch job (id=6481921)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /d6151773 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1022035) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=cross_socket %.repeat_no=0 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_138528c4
+  * Node list: iris-059
+  * Job type: batch job (id=6481924)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /138528c4 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1022183) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=cross_socket %.repeat_no=1 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_f2b035ee
+  * Node list: iris-059
+  * Job type: batch job (id=6481926)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /f2b035ee -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1022330) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=cross_socket %.repeat_no=2 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_3dbdc43b
+  * Node list: iris-059
+  * Job type: batch job (id=6481975)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /3dbdc43b -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1022475) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=cross_socket %.repeat_no=3 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_debb0519
+  * Node list: iris-059
+  * Job type: batch job (id=6481976)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /debb0519 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1022623) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyEasyBuild %placement=cross_socket %.repeat_no=4 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyEasyBuild_444c68fa
+  * Node list: iris-059
+  * Job type: batch job (id=6481977)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /444c68fa -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1022771) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUExistingModule ~iris:batch+builtin (run: 1/1)
+  * Description: OSU Micro-Benchmarks: existing module
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /mnt/aiongpfs/users/gpirani/HPCSEP1/osu_build.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUExistingModule_227a678a
+  * Node list: iris-065
+  * Job type: batch job (id=6481566)
+  * Dependencies (conceptual): []
+  * Dependencies (actual): []
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Reason: sanity error: pattern '/osu_latency$' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+srun: fatal: cpus-per-task set by two different environment variables SLURM_CPUS_PER_TASK=1 != SLURM_TRES_PER_TASK=cpu=4
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_l3 %.repeat_no=0 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /b59ee0ac -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_l3 %.repeat_no=1 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /22de42b6 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_l3 %.repeat_no=2 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /fbb6214a -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_l3 %.repeat_no=3 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /661e42d9 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_l3 %.repeat_no=4 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /7225ad50 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_numa %.repeat_no=0 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /bb22efc5 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_numa %.repeat_no=1 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /343593fd -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_numa %.repeat_no=2 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /801733f2 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_numa %.repeat_no=3 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /afd9712f -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_numa %.repeat_no=4 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /2dd4bbdc -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_socket %.repeat_no=0 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /0d686145 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_socket %.repeat_no=1 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /d0b1cb7c -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_socket %.repeat_no=2 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /16635e33 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_socket %.repeat_no=3 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /4698bfd8 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=same_socket %.repeat_no=4 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /3b2ca0e9 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=cross_socket %.repeat_no=0 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /92d7eb51 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=cross_socket %.repeat_no=1 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /a8b67ed5 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=cross_socket %.repeat_no=2 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /e01b1ec6 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=cross_socket %.repeat_no=3 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /6a3f0ca6 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyModule %placement=cross_socket %.repeat_no=4 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /92b74d72 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=0 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_feb78256
+  * Node list: iris-059
+  * Job type: batch job (id=6481988)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /feb78256 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1024288) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=1 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_f15e6c25
+  * Node list: iris-059
+  * Job type: batch job (id=6481989)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /f15e6c25 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1024433) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=2 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_45bde533
+  * Node list: iris-059
+  * Job type: batch job (id=6481990)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /45bde533 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1024581) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=3 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_284a28af
+  * Node list: iris-059
+  * Job type: batch job (id=6481991)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /284a28af -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1024727) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=same_numa %.repeat_no=4 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_28e3b34b
+  * Node list: iris-059
+  * Job type: batch job (id=6481992)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /28e3b34b -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1024874) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=0 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_ad7961fc
+  * Node list: iris-059
+  * Job type: batch job (id=6481993)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /ad7961fc -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1025021) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=1 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_434ea492
+  * Node list: iris-059
+  * Job type: batch job (id=6481995)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /434ea492 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1025168) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=2 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_7deea555
+  * Node list: iris-059
+  * Job type: batch job (id=6481996)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /7deea555 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1025313) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=3 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_13d56320
+  * Node list: iris-059
+  * Job type: batch job (id=6481997)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /13d56320 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1025459) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthEasyBuild %placement=cross_socket %.repeat_no=4 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthEasyBuild_21dfc06b
+  * Node list: iris-059
+  * Job type: batch job (id=6481998)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /21dfc06b -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+=================================
+==== backtrace (tid:1025608) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: tasks 0-1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_l3 %.repeat_no=0 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /b38daa8c -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_l3 %.repeat_no=1 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /8fcc2409 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_l3 %.repeat_no=2 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /a29c83f2 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_l3 %.repeat_no=3 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /6fab7a72 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_l3 %.repeat_no=4 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /e6da9125 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_numa %.repeat_no=0 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /29a9b8ff -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_numa %.repeat_no=1 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /dc0f31ab -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_numa %.repeat_no=2 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /1c23bac7 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_numa %.repeat_no=3 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /abd4552a -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_numa %.repeat_no=4 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /88d0d316 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_socket %.repeat_no=0 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /868e2718 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_socket %.repeat_no=1 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /950b0b7d -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_socket %.repeat_no=2 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /bddd9162 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_socket %.repeat_no=3 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /695c105d -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=same_socket %.repeat_no=4 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /e4d94ba9 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=cross_socket %.repeat_no=0 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /b4ea111d -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=cross_socket %.repeat_no=1 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /15d5fd42 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=cross_socket %.repeat_no=2 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /a9711cb1 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=cross_socket %.repeat_no=3 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /a8a97efe -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthModule %placement=cross_socket %.repeat_no=4 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /a4dbcea2 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_d9817d32
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482004)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /d9817d32 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:3218455) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_a49957a7
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482005)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /a49957a7 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:3218515) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_f367f3d3
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482006)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /f367f3d3 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:3218573) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_2cff8ef7
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482007)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /2cff8ef7 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:3218630) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSULatencyCrossNodeEasyBuild_0d3a8c48
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482008)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /0d3a8c48 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^8192\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:3218687) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x0000000000404d0d omb_process_long_options()  ???:0
+ 2 0x0000000000405159 process_options()  ???:0
+ 3 0x0000000000403582 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x00000000004042be _start()  ???:0
+=================================
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=0 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /9f8780cf -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=1 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /1ff3a074 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=2 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /6cc0ffe7 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=3 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /11bed534 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSULatencyCrossNodeModule %placement=cross_node %.repeat_no=4 (run: 1/1)
+  * Description: osu_latency, 8192 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /536f774e -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=0 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_d1198050
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482014)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /d1198050 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:3219006) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=1 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_8d87e565
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482015)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /8d87e565 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:3219064) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=2 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_6cabf202
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482016)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /6cabf202 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:3219129) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=3 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_54ea64e2
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482017)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /54ea64e2 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:1029232) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeEasyBuild %placement=cross_node %.repeat_no=4 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: /mnt/aiongpfs/users/gpirani/HPCSEP1/stage/iris/batch/builtin/OSUBandwidthCrossNodeEasyBuild_15342a57
+  * Node list: iris-[059,097]
+  * Job type: batch job (id=6482018)
+  * Dependencies (conceptual): ['OSUBuildEasyBuild_a06a5c47']
+  * Dependencies (actual): [('OSUBuildEasyBuild_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: sanity
+  * Rerun with '-n /15342a57 -p builtin --system iris -r'
+  * Reason: sanity error: pattern '^1048576\\s+\\S+' not found in 'rfm_job.out'
+--- rfm_job.out (last 10 lines) ---
+iris-059
+NUMA node(s):        2
+--- rfm_job.out ---
+--- rfm_job.err (last 10 lines) ---
+==== backtrace (tid:1029374) ====
+ 0 0x0000000000012990 __funlockfile()  :0
+ 1 0x000000000040504d omb_process_long_options()  ???:0
+ 2 0x0000000000405499 process_options()  ???:0
+ 3 0x00000000004035e4 main()  ???:0
+ 4 0x00000000000235c5 __libc_start_main()  ???:0
+ 5 0x000000000040461e _start()  ???:0
+=================================
+srun: error: iris-097: task 1: Illegal instruction (core dumped)
+srun: error: iris-059: task 0: Illegal instruction (core dumped)
+--- rfm_job.err ---
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=0 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /2b6403ca -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=1 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /182c3cbd -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=2 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /5b3dbd19 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=3 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /b777194e -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+FAILURE INFO for OSUBandwidthCrossNodeModule %placement=cross_node %.repeat_no=4 (run: 1/1)
+  * Description: osu_bw, 1048576 B
+  * System partition: iris:batch
+  * Environment: builtin
+  * Test file: /opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/testgenerators.py
+  * Stage directory: None
+  * Node list: 
+  * Job type: batch job (id=None)
+  * Dependencies (conceptual): ['OSUExistingModule_a06a5c47']
+  * Dependencies (actual): [('OSUExistingModule_a06a5c47', 'iris:batch', 'builtin')]
+  * Maintainers: ['your.name@uni.lu']
+  * Failing phase: startup
+  * Rerun with '-n /d48e2678 -p builtin --system iris -r'
+  * Reason: task dependency error: dependencies failed
+--------------------------------------------------------------------------------
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                               │ sysenv             │ job_nodelist   │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OSULatencyGeneric %placement=same_numa             │ iris:batch+builtin │ iris-058       │ latency   │ us      │    1.81 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=same_numa             │ iris:batch+builtin │ iris-104       │ latency   │ us      │     4.8 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=same_numa             │ iris:batch+builtin │ iris-132       │ latency   │ us      │    1.91 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=same_numa             │ iris:batch+builtin │ iris-058       │ latency   │ us      │     1.8 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=same_numa             │ iris:batch+builtin │ iris-104       │ latency   │ us      │    4.71 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=cross_socket          │ iris:batch+builtin │ iris-154       │ latency   │ us      │    3.82 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=cross_socket          │ iris:batch+builtin │ iris-154       │ latency   │ us      │    3.83 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=cross_socket          │ iris:batch+builtin │ iris-154       │ latency   │ us      │    3.71 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=cross_socket          │ iris:batch+builtin │ iris-154       │ latency   │ us      │     3.8 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyGeneric %placement=cross_socket          │ iris:batch+builtin │ iris-059       │ latency   │ us      │    3.63 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=same_numa           │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 16677.2 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=same_numa           │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 16631.8 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=same_numa           │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 16619.8 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=same_numa           │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 16627.4 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=same_numa           │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 16413.1 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=cross_socket        │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 16580.6 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=cross_socket        │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 16711.7 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=cross_socket        │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 15467.4 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=cross_socket        │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │ 16701.5 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthGeneric %placement=cross_socket        │ iris:batch+builtin │ iris-059       │ bandwidth │ MB/s    │   16664 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeGeneric %placement=cross_node   │ iris:batch+builtin │ iris-[059,097] │ latency   │ us      │    4.12 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeGeneric %placement=cross_node   │ iris:batch+builtin │ iris-[059,097] │ latency   │ us      │    4.13 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeGeneric %placement=cross_node   │ iris:batch+builtin │ iris-[059,097] │ latency   │ us      │    4.12 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeGeneric %placement=cross_node   │ iris:batch+builtin │ iris-[059,097] │ latency   │ us      │    4.14 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSULatencyCrossNodeGeneric %placement=cross_node   │ iris:batch+builtin │ iris-[059,097] │ latency   │ us      │    4.12 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeGeneric %placement=cross_node │ iris:batch+builtin │ iris-[059,097] │ bandwidth │ MB/s    │   11929 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeGeneric %placement=cross_node │ iris:batch+builtin │ iris-[059,097] │ bandwidth │ MB/s    │ 11943.3 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeGeneric %placement=cross_node │ iris:batch+builtin │ iris-[059,097] │ bandwidth │ MB/s    │ 12044.3 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeGeneric %placement=cross_node │ iris:batch+builtin │ iris-[059,097] │ bandwidth │ MB/s    │ 12010.5 │ pass      │
+├────────────────────────────────────────────────────┼────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OSUBandwidthCrossNodeGeneric %placement=cross_node │ iris:batch+builtin │ iris-[059,097] │ bandwidth │ MB/s    │ 12044.7 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>
+0 [gpirani@access1 HPCSEP1]$ 
+
+
