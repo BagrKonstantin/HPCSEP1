@@ -156,18 +156,6 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
         self.prerun_cmds = ['hostname',
                             'lscpu | grep -E "^NUMA node\\(s\\)"']
 
-    #    Placement
-    #    cores = PLACEMENTS.get(self.current_system.name, {}).get(
-    #        self.placement)
-    #    self.skip_if(cores is None,
-    #                 f'placement {self.placement!r} not defined on '
-    #                 f'{self.current_system.name}')
-    #    ncores = CORES_PER_NODE[self.current_system.name]
-    #    self.job.options += [f'--cpus-per-task={ncores // 2}']
-    #    self.job.launcher.options = [
-    #        f'--cpu-bind=map_cpu:{cores[0]},{cores[1]}'
-    #    ]
-
         # Reference values
         key = (self.current_partition.fullname, self.source, self.placement)
         ref = REFERENCES.get(key, {}).get(self.metric)
