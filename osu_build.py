@@ -100,7 +100,10 @@ class OSUBuildEasyBuild(OSUBuildBase):
     def set_up_build(self):
         self.build_system.easyconfigs = [self.easyconfig]
         # ReFrame sets the EasyBuild prefix to <stagedir>/easybuild
-        self.build_system.options = ['--robot', '--force']
+        opts = ['--robot', '--force']
+        if self.current_system.name == 'iris':
+            opts.append('--optarch=GENERIC')
+        self.build_system.options = opts
         self.build_system.max_concurrency = 8
 
     @run_after('compile')
@@ -134,6 +137,7 @@ class OSUExistingModule(rfm.RunOnlyRegressionTest):
     descr = 'OSU Micro-Benchmarks: existing module'
     valid_systems = ['iris:batch', 'aion:batch']
     valid_prog_environs = ['builtin']
+    num_cpus_per_task = 1
     maintainers = ['your.name@uni.lu']
     tags = {'osu', 'build', 'module'}
 

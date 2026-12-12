@@ -1,9 +1,12 @@
 #!/bin/bash -l
 #SBATCH -N 1
 #SBATCH -n 1
-#SBATCH --time=0-01:00:00
+#SBATCH -c 1
+#SBATCH --time=0-08:00:00
 #SBATCH -p batch
 #SBATCH --qos normal
+
+unset SLURM_TRES_PER_TASK SLURM_CPUS_PER_TASK
 
 module load env/testing/2025a
 module load devel/ReFrame/4.8.4-GCCcore-14.2.0

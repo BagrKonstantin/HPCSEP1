@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- helper macros ----------
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
+
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\title{OSU Micro-Benchmarks ReFrame Regression Tests:\\Performance Analysis Report}
+\author{Josline Tsai \and Gabriel Pirani \and Konstantin Bagrianskii}
+\date{6 December 2026 \\[0.5em] Repository: \url{https://github.com/BagrKonstantin/HPCSEP1}}
+
+\begin{document}
+\maketitle
+\vspace{1.5em}
+
+\begin{abstract}
+We present ReFrame regression tests that measure MPI point-to-point latency and bandwidth on the ULHPC clusters, using OSU Micro-Benchmarks 7.5 linked against the foss/2025a toolchain. The tests cover three ways of obtaining the binaries (generic compilation, EasyBuild, existing module) and five process placements, from two cores sharing an L3 cache to two different nodes. On Aion, all 33 test cases pass, and results agree across binary sources and across the nodes used. On Iris, five repetitions of every test were obtained, which allows a first estimate of the run-to-run variation, and they also expose two node-dependent effects. This report explains the test design, gives the reference values, and discusses their stability and its limits.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{Introduction}
+
+The purpose of a regression test is to detect changes over time. The changes could be caused by a network driver or firmware update, a new OpenMPI/UCX version, different compiler flags, or changes to BIOS and NUMA settings. 
+A good regression test needs (i) a measurement that is stable when nothing changes, and (ii) a measurement that is sensitive to the components that may change.
+
+We use two benchmarks, each with a single message size:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+Benchmark & Message size & What it captures \\
+\midrule
+\code{osu_latency} & 8192 B & Per-message cost of the communication path (software plus hardware) \\
+\code{osu_bw} & 1 MiB (1\,048\,576 B) & Sustained throughput of the path, close to saturation \\
+\bottomrule
+\end{tabularx}
+\caption{Benchmarks and message sizes.}
+\end{table}
+
+One size per test gives one comparable number per configuration, which is what a regression check needs. A full size sweep would suit characterisation better than regression detection.
+
+
+\section{Systems and Topology}
+
+The placements were designed from the topology of the compute nodes (\code{lscpu}, \code{hwloc}/\code{lstopo}).
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+ & Aion & Iris (regular CPU nodes) \\
+\midrule
+Sockets per node & 2 & 2 \\
+Cores per node & 128 (2 $\times$ 64) & 28 (2 $\times$ 14) \\
+NUMA nodes per node & 8 (4 per socket, 16 cores each) & 2 (1 per socket) \\
+L3 cache layout & 4 cores share each L3; 4 L3 per NUMA node & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Node architecture of the two clusters.}
+\end{table}
+
+The Aion layout was verified on a compute node with \code{lscpu} and \code{lstopo}. The core ids used for each placement are listed in Section~\ref{sec:placements}.
+
+The task statement lists four scenarios: same NUMA node, same socket but different NUMA nodes, different sockets, different nodes. On Aion, the topology shows the L3 cache domain are four cores. We therefore added the scenario \code{same_l3} and defined \code{same_numa} as two cores in the same NUMA node but in different L3 domains.
+
+On Iris each socket is a single NUMA node, so ``same NUMA'' and ``same socket'' coincide.
+
+\section{Test Design}
+
+\subsection{Placements}
+\label{sec:placements}
+
+Every placement is a separate ReFrame test, so a regression on one communication path is located by the name of the failing test.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{lllX}
+\toprule
+Placement & Aion cores & Iris cores & Path exercised \\
+\midrule
+\code{same_l3} & 0, 1 & n/a & Shared L3 cache \\
+\code{same_numa} & 0, 4 & 0, 2 & Same NUMA node, different L3 (Iris: same socket) \\
+\code{same_socket} & 0, 16 & n/a & Same socket, NUMA 0 and NUMA 1 \\
+\code{cross_socket} & 0, 64 & 0, 1 & Socket 0 and socket 1 (inter-socket link) \\
+\code{cross_node} & \multicolumn{2}{c}{1 rank on each of 2 nodes, core 0} & Network (NIC and switches) \\
+\bottomrule
+\end{tabularx}
+\caption{Process placements.}
+\end{table}
+
+Iris core ids \code{(0,2)} and \code{(0,1)} assume interleaved core numbering across the two sockets. The measurements are consistent with this: \code{same_numa} (cores 0 and 2) is about 2 times faster than \code{cross_socket} (cores 0 and 1). The measurements support this assumption on most tested nodes. However, iris-104 showed different behaviour, which is discussed
+in Section~\ref{sec:iris}.
+
+\subsection{Pinning}
+
+The two MPI ranks are pinned with \code{srun --cpu-bind=map_cpu:<a>,<b>}. So that Slurm may bind a rank to any core, each job reserves the whole node (\code{--cpus-per-task} equal to cores per node divided by 2 for intra-node tests, the full node for inter-node tests) and runs with \code{exclusive_access = True}. Exclusive nodes avoid interference from other jobs, a major source of noise in latency measurements.
+
+\subsection{Topology Sanity Check}
+
+Each job prints the NUMA node count of its node (\code{lscpu}), and the sanity function checks it against the expected value (8 on Aion, 2 on Iris). 
+
+\subsection{Code Structure}
+
+The tests use ReFrame 4.8.4 and avoid duplication:
+\begin{itemize}[nosep]
+  \item \code{osu_build.py}: three fixtures that provide the binaries (Section~\ref{sec:binaries}).
+  \item \code{osu_run.py}: the benchmarks. A mixin (\code{OSULatencyMixin}, \code{OSUBandwidthMixin}) defines what is measured; a base class (\code{OSUIntraNodeBase}, \code{OSUCrossNodeBase}) defines where. Concrete classes combine a mixin, a base and a binary-source fixture: $2 \times 3 \times 5 = 30$ tests on Aion, plus the 3 build tests, 33 in total.
+  \item \code{settings.py}: system definitions and perflog format. Source, placement and node list are written to every perflog line.
+  \item Iris-specific settings: on Iris the benchmarks are launched with \code{srun --mpi=pmix} and \code{PMIX_MCA_gds=hash}, and EasyBuild uses \code{--optarch=GENERIC}. We did not investigate in detail why the PMIx setting is needed.
+\end{itemize}
+
+% =====================================================================
+\section{Binary Sources}
+\label{sec:binaries}
+
+All three sources use OMB 7.5 and OpenMPI from foss/2025a (\code{env/testing/2025a}). Each source is a ReFrame fixture exposing \code{pt2pt_dir} and \code{modules_to_load}, so the benchmark tests do not depend on how the binary was obtained.
+
+\subsection*{Generic (local compilation)}
+\begin{itemize}[nosep]
+  \item ReFrame class: \code{OSUBuildGeneric} (CompileOnly).
+  \item Modules: \code{env/testing/2025a}, \code{toolchain/foss/2025a}.
+  \item Procedure: download the tarball, run \code{configure} with \code{mpicc}/\code{mpicxx}, then \code{make -j8} and \code{make install}.
+  \item Sanity check: both binaries exist in the install tree.
+\end{itemize}
+
+\subsection*{EasyBuild}
+\begin{itemize}[nosep]
+  \item ReFrame class: \code{OSUBuildEasyBuild} (CompileOnly, EasyBuild build system).
+  \item Modules: \code{env/testing/2025a}, \code{tools/EasyBuild/5.4.1}.
+  \item Procedure: \code{eb} with the easyconfig \code{OSU-Micro-Benchmarks-7.5-gompi-2025a.eb}, options \code{--robot --force}.
+  \item Sanity check: EasyBuild reports success and generates a module.
+\end{itemize}
+
+\subsection*{Existing module}
+\begin{itemize}[nosep]
+  \item ReFrame class: \code{OSUExistingModule} (RunOnly).
+  \item Modules: \code{env/testing/2025a}, and the production module \code{perf/OSU-Micro-Benchmarks/7.5-gompi-2025a}.
+  \item Procedure: no build; \code{which} checks that both binaries are in \code{PATH}.
+  \item Sanity check: both binaries are found.
+\end{itemize}
+
+For the generic build the MPI compiler wrappers are passed explicitly: ReFrame's Make build system puts \code{CC}/\code{CXX}/\code{FC} on the \code{make} command line, which would otherwise override the compilers chosen by \code{configure}.
+
+The three sources link against the same OpenMPI, so similar results are expected. They are still measured and referenced separately, because a regression may affect only one of them, for example a rebuilt production module with different flags.
+
+% =====================================================================
+\section{Methodology}
+
+\begin{itemize}[nosep]
+  \item \textbf{Execution:} \code{reframe -c osu_run.py -r --performance-report} inside a Slurm job (\code{test.sh}), on exclusive nodes. The ReFrame performance table printed at the end of each job gives the value, unit, result and node list of every test.
+  \item \textbf{Extraction:} a regular expression selects the output line of the chosen message size. Latency is in $\mu$s, bandwidth in MB/s.
+  \item \textbf{Data used in this report:} (i) Mean of 5 repetitions per test on Aion, stored as reference values in \code{osu_run.py} (individual values were not kept); (ii) \emph A full run on Aion (33 of 33 test cases passed, about 6 minutes), with all individual values and node names. (iii) \emph Two Iris sessions with \code{--repeat=5}, giving five individual values per test (Section~\ref{sec:iris}). 
+  \item \textbf{Comparison:} the (ii) full run values are compared with the (i) means, and across the three binary sources.
+\end{itemize}
+
+% =====================================================================
+\section{Results (Aion)}
+
+Figures~\ref{fig:lat} and~\ref{fig:bw} show the single measured run (bars) and the reference values, i.e.\ the mean of 5 runs (diamonds).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/aion_latency.png}
+\caption{Aion, \code{osu_latency}, 8192 B. Bars: single measured run, one per binary source. Diamonds: reference values (mean of 5 runs).}
+\label{fig:lat}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/aion_bandwidth.png}
+\caption{Aion, \code{osu_bw}, 1 MiB. Bars: single measured run, one per binary source. Diamonds: reference values (mean of 5 runs).}
+\label{fig:bw}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Single run} & \multicolumn{3}{c}{Reference (mean of 5)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Placement & Generic & EasyBuild & Module & Generic & EasyBuild & Module \\
+\midrule
+\code{same_l3}      & 0.59 & 0.58 & 0.58 & 0.58 & 0.59 & 0.59 \\
+\code{same_numa}    & 2.25 & 2.25 & 2.25 & 2.27 & 2.25 & 2.26 \\
+\code{same_socket}  & 2.33 & 2.32 & 2.32 & 2.33 & 2.33 & 2.35 \\
+\code{cross_socket} & 3.77 & 3.79 & 3.76 & 3.77 & 3.79 & 3.78 \\
+\code{cross_node}   & 3.94 & 4.34 & 4.35 & 4.80 & 4.71 & 4.58 \\
+\bottomrule
+\end{tabular}
+\caption{Aion, \code{osu_latency}, 8192 B, latency in $\mu$s.}
+\label{tab:lat}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Single run} & \multicolumn{3}{c}{Reference (mean of 5)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Placement & Generic & EasyBuild & Module & Generic & EasyBuild & Module \\
+\midrule
+\code{same_l3}      & 14612 & 14680 & 14769 & 14408 & 15124 & 14269 \\
+\code{same_numa}    & 11673 & 11706 & 11742 & 11433 & 12882 & 11416 \\
+\code{same_socket}  & 12043 & 12042 & 12106 & 11568 & 13001 & 11470 \\
+\code{cross_socket} & 9494  & 9532  & 9488  & 9468  & 9425  & 9412  \\
+\code{cross_node}   & 12329 & 12326 & 12326 & 12325 & 12326 & 12326 \\
+\bottomrule
+\end{tabular}
+\caption{Aion, \code{osu_bw}, 1 MiB, bandwidth in MB/s.}
+\label{tab:bw}
+\end{table}
+
+\subsection{Node Allocation for the Validation Run}
+
+Intra-node tests ran on three different nodes (aion-0091, aion-0295, aion-0304). Cross-node tests used these node pairs:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llll}
+\toprule
+Test & Generic & EasyBuild & Module \\
+\midrule
+Latency   & 0295, 0304 & 0091, 0295 & 0091, 0295 \\
+Bandwidth & 0178, 0180 & 0091, 0295 & 0091, 0295 \\
+\bottomrule
+\end{tabular}
+\caption{Aion node pairs of the cross-node tests (2 December).}
+\end{table}
+
+% =====================================================================
+\section{Discussion}
+
+\textbf{Latency grows in steps with the distance between the ranks.} It is about 0.6~$\mu$s within an L3 domain, about 2.3~$\mu$s when the L3 is left but the NUMA node is not, about 3.8~$\mu$s across sockets, and 3.9 to 4.8~$\mu$s across nodes. The largest jump is at the L3 boundary, which is why \code{same_l3} is a useful addition to the four scenarios in the task statement.
+
+\textbf{\code{same_numa} and \code{same_socket} are almost same} (2.25 vs 2.33~$\mu$s). Crossing a NUMA boundary inside a socket costs little compared with leaving the L3 domain. Both are kept because they exercise different paths, and a firmware or BIOS change could separate them.
+
+\textbf{Cross-socket traffic is slower and has lower bandwidth} (about 3.8~$\mu$s and about 9500~MB/s) than traffic inside a socket (about 12\,000~MB/s), consistent with data crossing the inter-socket link.
+
+\textbf{Intra-node results agree across the three binary sources.} The results obtained with the three binary sources are very similar for intra-node communication.  \code{same_numa} bandwidth ranges from 11,673 to 11,742 MB/s, a difference of 0.6\% only. Latency also remains practically unchanged, with a maximum difference of around 0.01~$\mu$s. The results are also reproduced on three different nodes (the three sources ran on different nodes), which suggests that the values reflect the architecture and not a specific node.
+
+\textbf{Cross-node bandwidth is about 12\,326~MB/s} for all sources, on both days and for three different node pairs (0091/0295, 0178/0180). It is independent of binary and nodes, and limited by the link: 12\,326~MB/s corresponds to about 98.6~Gbit/s, close to the limit of a 100~Gbit/s class link. A value set by a hardware limit is the most stable and overall a good baseline.
+
+\textbf{Cross-node latency depends on the node pair.} The pair aion-0295/0304 gave 3.94~$\mu$s, while aion-0091/0295 gave 4.34 and 4.35~$\mu$s for the other two sources. Since the pair differs together with the source, this run cannot separate the two effects; the  means (4.58 to 4.80~$\mu$s) are above both. An explanation is the position of the nodes relative to the switches, which would also explain why the task statement quotes about 3.9~$\mu$s: our 3.94~$\mu$s is within 1\% of it. 
+
+\textbf{The earlier EasyBuild bandwidth advantage was not reproduced.} The means for EasyBuild \code{same_numa} and \code{same_socket} (12\,882 and 13\,001~MB/s) were 12 to 13\% above generic and module. All three sources agree within 0.6\%. The EasyBuild means may therefore have been inflated by a few high repetitions; this cannot be verified without the individual values. This matters for the references (Section~\ref{sec:refs}).
+
+\textbf{Comparison with the task statement.} The task gives about 2.3~$\mu$s intra-node, 3.9~$\mu$s inter-node and 12\,000~MB/s for bandwidth. We measure 2.25 to 2.35~$\mu$s intra-node (\code{same_numa}, \code{same_socket}), 3.94 to 4.80~$\mu$s inter-node, and 11\,400 to 12\,300~MB/s for \code{same_numa}, \code{same_socket} and \code{cross_node}, in agreement.
+
+\section{Iris}
+\label{sec:iris}
+
+\subsection{Runs}
+
+Two sessions with five repetitions per test were run both with \code{--repeat=5}:
+\begin{itemize}[nosep]
+  \item \textbf{Session 1}: all three sources. The generic tests passed. The existing-module and EasyBuild tests failed (see below).
+  \item \textbf{Session 2}: existing module and EasyBuild only. All 62 non-skipped test cases passed (the 40 skipped ones are the Aion-only placements).
+\end{itemize}
+The Iris results below therefore use the generic values from session 1 and the EasyBuild and module values from session 2. And both sessions took 4 to 5 hours.
+
+\subsection{Failures in Session 1}
+
+\begin{itemize}[nosep]
+  \item \textbf{Existing module:} the check \code{OSUExistingModule} failed because \code{srun} stopped with the message that \code{cpus-per-task} was set by two different environment variables (\code{SLURM_CPUS_PER_TASK=1} and \code{SLURM_TRES_PER_TASK=cpu=4}). All module tests depending on it failed at start-up. The message points to conflicting Slurm variables inherited from the allocation in which ReFrame was started; the same tests passed in session 2, which was started from a different allocation. The final code removes the problem in two ways: \code{test.sh} unsets both variables before starting ReFrame, and the existing-module check sets \code{num_cpus_per_task = 1}.
+  \item \textbf{EasyBuild:} all EasyBuild tests failed with \code{Illegal instruction} inside the benchmark. A possible root cause is that the EasyBuild build runs locally on the node where ReFrame was started (iris-110) and produces a binary optimised for that CPU, while the tests ran on other nodes (for example iris-059 and iris-097) with an older CPU generation. In session 2 the build ran on iris-065 and the tests passed. The final \code{osu_build.py} passes \code{--optarch=GENERIC} to EasyBuild on Iris, so that the binary is not tuned to the build node's CPU; this is consistent with the explanation above.
+\end{itemize}
+
+The second failure is a reproducibility risk of the EasyBuild source: unless it is built for a generic CPU, its binary is only valid on nodes at least as capable as the node that built it.
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/iris_latency.png}
+\caption{Iris, \code{osu_latency}, 8192 B. Bars: mean of 5 repetitions. Dots: single repetitions.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/iris_bandwidth.png}
+\caption{Iris, \code{osu_bw}, 1 MiB. Bars: mean of 5 repetitions. Dots: single repetitions.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Placement & Generic & EasyBuild & Module \\
+\midrule
+\code{same_numa}    & $3.01 \pm 1.60$ & $1.82 \pm 0.02$ & $1.81 \pm 0.01$ \\
+\code{cross_socket} & $3.76 \pm 0.09$ & $3.66 \pm 0.02$ & $3.65 \pm 0.01$ \\
+\code{cross_node}   & $4.13 \pm 0.01$ & $3.88 \pm 0.01$ & $3.89 \pm 0.01$ \\
+\bottomrule
+\end{tabular}
+\caption{Iris, \code{osu_latency}, 8192 B: mean $\pm$ standard deviation of 5 repetitions, in $\mu$s.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Placement & Generic & EasyBuild & Module \\
+\midrule
+\code{same_numa}    & $16594 \pm 104$ & $16596 \pm 110$ & $16513 \pm 122$ \\
+\code{cross_socket} & $16425 \pm 538$ & $16646 \pm 41$  & $17058 \pm 1084$ \\
+\code{cross_node}   & $11994 \pm 55$  & $12121 \pm 2$   & $12109 \pm 29$ \\
+\bottomrule
+\end{tabular}
+\caption{Iris, \code{osu_bw}, 1 MiB: mean $\pm$ standard deviation of 5 repetitions, in MB/s.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llccc}
+\toprule
+Metric & Placement & Generic & EasyBuild & Module \\
+\midrule
+Latency ($\mu$s) & \code{same_numa}    & 1.91 & 1.81 & 1.81 \\
+                 & \code{cross_socket} & 3.80 & 3.65 & 3.65 \\
+                 & \code{cross_node}   & 4.12 & 3.88 & 3.89 \\
+\midrule
+Bandwidth (MB/s) & \code{same_numa}    & 16627 & 16611 & 16570 \\
+                 & \code{cross_socket} & 16664 & 16654 & 16648 \\
+                 & \code{cross_node}   & 12010 & 12120 & 12122 \\
+\bottomrule
+\end{tabular}
+\caption{Iris, median of 5 repetitions: candidate reference values (see Section~\ref{sec:refs}).}
+\label{tab:irisref}
+\end{table}
+
+\subsection{Discussion}
+
+\textbf{The hierarchy is the same as on Aion, but with fewer levels.} Latency is about 1.8~$\mu$s inside a socket, about 3.7~$\mu$s across sockets, and 3.9 to 4.1~$\mu$s across nodes. Bandwidth inside a socket and across sockets is almost the same (about 16\,500~MB/s), while Aion cross-socket bandwidth is clearly lower. Cross-node bandwidth is 12\,000 to 12\,100~MB/s, about 97~Gbit/s, again close to the limit of a 100~Gbit/s class link (not verified).
+
+\textbf{Repetitions within one allocation are very stable.} For most cells the coefficient of variation (CV) is below 1\%: for example, EasyBuild cross-node bandwidth has CV 0.02\% and module cross-node latency 0.22\%. This supports the use of 5 repetitions and relative thresholds of about 10\%.
+
+\textbf{Two anomalies show that the node matters.}
+\begin{itemize}[nosep]
+  \item \emph{\code{same_numa} latency of the generic source.} Three repetitions (iris-058 and iris-132) gave 1.80 to 1.91~$\mu$s, in line with EasyBuild and module, but two repetitions on iris-104 gave 4.80 and 4.71~$\mu$s, about 2.6 times higher, with the same cores (0, 2). This is why this cell has a CV of 53\%. The topology check only counts the NUMA nodes (2), so it cannot detect a node where the core numbering differs. 
+  \item \emph{Cross-node latency depends on the node pair.} The generic tests used iris-059 and iris-097 (4.13~$\mu$s), the EasyBuild and module tests used iris-067 and iris-069 (3.88 and 3.89~$\mu$s): a difference of 6\%, although the CV within each pair is only 0.2\%. This matches the node dependence seen on Aion. Cross-node bandwidth differs by 1\% in the same way (11\,994 vs about 12\,115~MB/s).
+\end{itemize}
+
+\textbf{Bandwidth outliers.} In the cross-socket tests, one module repetition reached 18\,981~MB/s on iris-145 (14\% above the median) and one generic repetition gave 15\,467~MB/s on iris-059 (7\% below). They inflate the CV of these cells to 6.4\% and 3.3\%, which is why medians are used for the candidate references. Both would still pass the bandwidth thresholds ($-10\%$ and $+20\%$). The exact cause was not investigated.
+
+\textbf{Sources cannot be compared cleanly on Iris.} Because the generic tests ran in another session and on other nodes than the EasyBuild and module tests, differences between sources are mixed with node differences. The agreement between EasyBuild and module (for example 1.82 vs 1.81~$\mu$s and 16\,596 vs 16\,513~MB/s for \code{same_numa}) was measured on the same nodes and is more reliable.
+
+
+\section{Reference Values and Stability}
+\label{sec:refs}
+
+\subsection{Reference Values and Thresholds}
+
+On Aion, the references are means per (source, placement), stored in \code{osu_run.py} (\code{_AION}). On Iris, \code{_IRIS} holds the means of the 5 repetitions (for generic \code{same_numa} latency, the mean of the three repetitions not affected by iris-104, 1.84~$\mu$s). Table~\ref{tab:irisref} lists the medians for comparison: they are more robust to the outliers described in Section~\ref{sec:iris}, and differ from the means mainly for the module \code{cross_socket} bandwidth (mean 17\,058, median 16\,648~MB/s, because of the 18\,981~MB/s repetition). Switching the references to medians would be a simple improvement. With the observed CV below 1\% for most cells, the 10\% thresholds below leave a wide margin; an anomaly such as the 4.8~$\mu$s \code{same_numa} latency on iris-104 (+165\%) would be flagged, while the rare bandwidth outliers (+14\% and $-7\%$) would not. Thresholds are relative and directional, because only one direction is a degradation:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{lccX}
+\toprule
+Metric & Lower & Upper & Reasoning \\
+\midrule
+Latency (lower is better) & $-20\%$ & $+10\%$ & An increase of more than 10\% is flagged. \\
+Bandwidth (higher is better) & $-10\%$ & $+20\%$ & A decrease of more than 10\% is flagged. \\
+\bottomrule
+\end{tabularx}
+\caption{Relative thresholds used by the tests.}
+\end{table}
+
+Comparing the run with these references gives the following. All 33 test cases passed, but two values were close to a limit:
+
+\begin{itemize}[nosep]
+  \item EasyBuild \code{same_numa} bandwidth: $-9.1\%$ against the limit of $-10\%$ (EasyBuild \code{same_socket}: $-7.4\%$).
+  \item Generic \code{cross_node} latency: $-17.9\%$ against the limit of $-20\%$.
+\end{itemize}
+
+Both cases come from the issues discussed above. Three Practical consequences:
+(i) the EasyBuild bandwidth references for \code{same_numa} and \code{same_socket} are probably too high and should be recomputed from several runs; 
+(ii) cross-node latency varies by up to about 20\% between node pairs, so a 10\% upper threshold may give false alarms there, and a wider threshold or a fixed node pair should be considered;
+(iii) the intra-node tests agree within about 1 to 3\% between days, so the 10\% threshold is comfortable there. The references should be updated once more runs are available.
+
+\subsection{The Reason Why the Values Should Be Stable}
+
+\begin{itemize}[nosep]
+  \item The measured quantities are set by hardware paths (cache, memory, inter-socket link, NIC, switches), not by software randomness.
+  \item Ranks are pinned to fixed cores and the message size is fixed.
+  \item Nodes are allocated exclusively, so no other job shares caches, memory bandwidth or the NIC.
+  \item The software environment is fixed (OMB 7.5, foss/2025a, \code{env/testing/2025a}).
+  \item Evidence: latency of all intra-node placements agrees within about 2\% between 1 and 2 December, between the three binary sources, and across three nodes. Cross-socket and cross-node bandwidth agree within about 1\%.
+  \item The topology check rejects nodes with a different NUMA configuration.
+\end{itemize}
+
+\subsection{Reasons for a Change}
+
+A change is expected and it is the purpose of the test, when any of these change: OpenMPI, UCX or libfabric versions or build flags; InfiniBand driver or firmware; operating system or kernel (NUMA balancing, power management); BIOS settings such as NPS mode or C-states (partly caught by the topology check); network topology or routing, which mainly affects cross-node results.
+
+\subsection{Limitations}
+
+\begin{itemize}[nosep]
+  \item The stability evidence is relatively small: one 5-run mean (individual values not kept) and one single run. 
+  \item In the single run the node pair and the binary source change together for cross-node latency, so their effects cannot be separated.
+  \item Cross-node results depend on which nodes are allocated and on other traffic on the network. All tests, including the cross-node ones, run with ReFrame's default asynchronous policy, so several jobs can run at the same time; running the cross-node tests serially would remove this possible source of interference.
+  \item On Iris, the generic tests ran in a different session and on different nodes than the EasyBuild and module tests, and each cell has 5 repetitions from one allocation.
+  \item On Aion, the EasyBuild binary is built with the default (native) optimisation on the node where ReFrame starts; on a cluster with several CPU generations it could fail with \code{Illegal instruction} on older nodes, as happened on Iris before \code{--optarch=GENERIC} was used.
+  \item Two-process measurements do not replace application benchmarks.
+\end{itemize}
+
+% =====================================================================
+\section{Reproducibility}
+
+On the login node of the target cluster:
+
+\begin{lstlisting}
+git clone <repo URL> && cd <repo dir>
+OSU_PERFLOG_DIR=data/aion sbatch test.sh   # on Aion
+OSU_PERFLOG_DIR=data/iris sbatch test.sh   # on Iris
+\end{lstlisting}
+
+The script \code{test.sh} loads \code{env/testing/2025a} and \code{devel/ReFrame/4.8.4-GCCcore-14.2.0}, builds or loads the three binary sources, runs all tests, and writes the Slurm output (with the performance table) and ReFrame reports to \code{reports/}. The generic build downloads the OMB tarball and needs internet access on the build node. The time limit of the job must be long enough for the whole suite: the Aion run took about 6 minutes, but the Iris sessions with five repetitions took about 2.5 and 5 hours, and the one-hour limit was not enough. The final \code{test.sh} requests 8 hours and unsets \code{SLURM_CPUS_PER_TASK} and \code{SLURM_TRES_PER_TASK}: in one Iris session, started from an existing allocation, the existing-module check had failed because of these conflicting Slurm variables. With \code{--repeat 5}, the builds are run once and only the benchmark tests are repeated. 
+
+\section{Conclusion}
+
+We implemented ReFrame tests covering three binary sources and five placements, each measured with one message size per benchmark. On Aion all 33 test cases pass, and latency forms a clear hierarchy: L3, then L3 crossing, then socket crossing, then network. Intra-node values are consistent across binary sources, nodes and two days. Before using these values as permanent references, some further measurements are needed. For example, the EasyBuild bandwidth values on Aion should be checked again, and cross-node latency should be measured using several node pairs to better understand the differences observed. On Iris, five repetitions per test show CVs below 1\% for most cells, with two node-dependent anomalies (generic \code{same_numa} latency on iris-104, and rare bandwidth outliers) and a build-node dependence of the EasyBuild binary. A larger number of repetitions on Aion, spread over more days and nodes, is still needed to quantify its variation.
+
+\appendix
+\section{Appendix}
+\begin{itemize}[nosep]
+  \item Slurm outputs \code{aion-slurm-16453284.out}, \code{iris-slurm-6463063.out} (the cancelled Iris attempt), and the two Iris outputs of 5 December (in the repository).
+  \item Source code: \code{osu_build.py}, \code{osu_run.py}, \code{settings.py}, \code{test.sh} (in the repository).
+\end{itemize}
+
+\end{document}

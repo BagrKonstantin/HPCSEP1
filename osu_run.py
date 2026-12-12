@@ -70,7 +70,7 @@ def _as_module_dict(m):
 # ---------------------------------------------------------------------------
 # Aion, measured 2026-12-01: mean of 5 repeats per source/placement.
 # Values: (latency_us, bandwidth_MBps).
-# 'same_numa' (cores 0,4) not measured yet: no check until it is added.
+
 _AION = {
     'generic': {
         'same_l3':      (0.58, 14408),
@@ -95,12 +95,26 @@ _AION = {
     },
 }
 
-# TODO: Iris references once its placements are verified.
+# Iris, measured 2026-12-05: mean of 5 repeats per source/placement.
+# Values: (latency_us, bandwidth_MBps).
+# Note: 'same_l3' and 'same_socket' are skipped on Iris (1 NUMA node per socket).
 _IRIS = {
-    'generic': {},
-    'easybuild': {},
-    'module': {},
-} 
+    'generic': {
+        'same_numa':    (1.84, 16594),  
+        'cross_socket': (3.76, 16425),
+        'cross_node':   (4.13, 11994),
+    },
+    'easybuild': {
+        'same_numa':    (1.82, 16596),
+        'cross_socket': (3.66, 16646),
+        'cross_node':   (3.88, 12121),
+    },
+    'module': {
+        'same_numa':    (1.81, 16513),
+        'cross_socket': (3.65, 17058),
+        'cross_node':   (3.89, 12109),
+    },
+}
 
 REFERENCES = {}
 for _sys_part, _data in [('aion:batch', _AION), ('iris:batch', _IRIS)]:
@@ -142,18 +156,6 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
         self.prerun_cmds = ['hostname',
                             'lscpu | grep -E "^NUMA node\\(s\\)"']
 
-    #    Placement
-    #    cores = PLACEMENTS.get(self.current_system.name, {}).get(
-    #        self.placement)
-    #    self.skip_if(cores is None,
-    #                 f'placement {self.placement!r} not defined on '
-    #                 f'{self.current_system.name}')
-    #    ncores = CORES_PER_NODE[self.current_system.name]
-    #    self.job.options += [f'--cpus-per-task={ncores // 2}']
-    #    self.job.launcher.options = [
-    #        f'--cpu-bind=map_cpu:{cores[0]},{cores[1]}'
-    #    ]
-
         # Reference values
         key = (self.current_partition.fullname, self.source, self.placement)
         ref = REFERENCES.get(key, {}).get(self.metric)
@@ -175,6 +177,12 @@ class OSURunBase(rfm.RunOnlyRegressionTest):
             msg=f'node does not have {n} NUMA nodes '
                 f'(different NPS/NUMA setting?)'
         )
+
+    @run_before('run')
+    def configure_iris_pmix(self):
+        if self.current_system.name == 'iris':
+            self.env_vars['PMIX_MCA_gds'] = 'hash'
+            self.job.launcher.options += ['--mpi=pmix']
 
 
 class OSUIntraNodeBase(OSURunBase):
